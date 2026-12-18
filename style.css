@@ -249,3 +249,33 @@ pre {
     line-height: 2.15;
   }
 }
+
+/* Layout fixes: keep post metadata in its natural reading order. */
+.post-head,
+.post-header,
+.entry-header,
+.post-meta {
+  display: block !important;
+  text-align: left;
+}
+
+/* Prevent preserved spacing / preformatted text in an individual entry
+   from forcing the whole post wider than the diary column. */
+.post,
+article,
+.post-item,
+.post-body,
+.entry-content,
+.post-content,
+.post-text,
+pre {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
