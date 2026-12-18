@@ -5,7 +5,7 @@
   color-scheme: dark;
   --night-bg: #1d283c;
   --night-panel: #29354a;
-  --night-panel-soft: rgba(0, 0, 0, .20);
+  --night-panel-soft: rgba(10, 16, 30, .30); /* 記事カードの背景。4つ目の数値(0〜1)が小さいほど透ける */
   --night-line: rgba(154, 181, 226, .30);
   --night-text: #edf1f8;
   --night-muted: #aab8cf;
@@ -53,6 +53,8 @@ article, .post, .post.first, .post-item {
   margin: 0 auto 24px !important;
   padding: 23px 26px 25px !important;
   background: var(--night-panel-soft) !important;
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   border: 1px solid var(--night-line) !important;
   border-radius: 2px;
   box-shadow: 0 10px 30px rgba(0,0,0,.10);
@@ -182,15 +184,47 @@ pre, code {
   }
 }
 
-/* 背景: このブログは外部画像を読み込めない(CSP)ため、CSSグラデーションで夜空風にする */
+/* 背景: このブログは外部画像を読み込めない(CSP)ため、CSSグラデーションで夜空風にする。
+   html への直接指定と、画面固定レイヤー(body::before)の両方で描く */
+:root {
+  --night-sky:
+    radial-gradient(ellipse at 30% 20%, #4d6a9c 0%, rgba(77,106,156,0) 60%),
+    linear-gradient(180deg, #0e1730 0%, #18233a 50%, #04070f 100%);
+}
+html {
+  background-color: #1d283c !important;
+  background-image: var(--night-sky) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    radial-gradient(ellipse at 30% 20%, #2e4163 0%, rgba(46,65,99,0) 60%),
-    linear-gradient(180deg, #16203a 0%, #1d283c 55%, #0f1626 100%);
-  background-repeat: no-repeat;
+  background: var(--night-sky) no-repeat;
 }
+@media (max-width: 600px) {
+  html { background-attachment: scroll !important; }
+}
+
+/* カードの内側の要素が不透明だと透けないので、背景を消す */
+.post-head, .post-header, .entry-header, .post-meta, .post-body, .entry-content,
+.post-content, .post-text, .post-actions, .post-foot, .entry-footer, .post-footer,
+article > *, .post > *, .post-item > * {
+  background: transparent !important;
+}
+
+/* 記事中の表(table)も半透明に */
+table {
+  border-collapse: collapse;
+  background: rgba(10, 16, 30, .25) !important;
+}
+th, td {
+  padding: .4em .8em;
+  border: 1px solid var(--night-line) !important;
+  background: transparent !important;
+}
+th { background: rgba(154, 181, 226, .12) !important; }
