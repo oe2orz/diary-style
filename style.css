@@ -1,33 +1,199 @@
 @charset "UTF-8";
-
-/*
-  Black / colorless.fyi custom diary theme
-  Inspired by the quiet, midnight-navy atmosphere of the "終夜" template.
-  This is an original adaptation for a diary layout.
-*/
-
 @import url('https://fonts.googleapis.com/css2?family=Abel&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: dark;
   --night-bg: #1d283c;
   --night-panel: #29354a;
-  --night-panel-soft: rgba(0, 0, 0, 0.20);
-  --night-line: rgba(154, 181, 226, 0.30);
+  --night-panel-soft: rgba(0, 0, 0, .20);
+  --night-line: rgba(154, 181, 226, .30);
   --night-text: #edf1f8;
   --night-muted: #aab8cf;
   --night-accent: #9ab5e2;
   --night-link: #b9d0f5;
 }
 
-/* Page foundation */
-html {
+* , *::before, *::after { box-sizing: border-box; }
+html, body {
   min-height: 100%;
-  background: var(--night-bg);
-  color-scheme: dark;
-}
-
-body {
-  min-height: 100vh;
+  max-width: 100%;
   margin: 0;
   background: var(--night-bg) !important;
+  color: var(--night-text) !important;
+}
+body {
+  min-height: 100vh;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
+  font-size: 13px !important;
+  line-height: 2;
+  letter-spacing: .035em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The page's post column. */
+#postList, .post-list {
+  width: min(760px, calc(100vw - 36px)) !important;
+  max-width: calc(100vw - 36px) !important;
+  margin: 0 auto !important;
+  padding: 34px 0 64px !important;
+  color: var(--night-text);
+}
+
+/* Make the lead post and replies use the same centered column.
+   In the supplied screenshot, the lead post was an article-sized block
+   spanning the viewport while the reply cards were much narrower. */
+article, .post, .post-item {
+  display: block;
+  box-sizing: border-box !important;
+  width: min(760px, calc(100vw - 36px)) !important;
+  max-width: calc(100vw - 36px) !important;
+  min-width: 0 !important;
+  margin: 0 auto 24px !important;
+  padding: 23px 26px 25px !important;
+  background: var(--night-panel-soft) !important;
+  border: 1px solid var(--night-line) !important;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.10);
+  color: var(--night-text) !important;
+  font-family: "Noto Serif JP", "Yu Mincho", serif !important;
+  font-size: 13px !important;
+  line-height: 2;
+  letter-spacing: .035em;
+  /* Do not preserve whitespace on the card wrapper: that was allowing
+     header/name spacing to behave like part of the poem. */
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+/* Metadata stays in normal reading order; no flex distribution across
+   the entire card width. */
+.post-head, .post-header, .entry-header, .post-meta,
+article > :first-child, .post > :first-child, .post-item > :first-child {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 16px !important;
+  padding: 0 0 9px !important;
+  border-bottom: 1px solid var(--night-line);
+  color: var(--night-muted) !important;
+  font-family: "Abel", "Noto Serif JP", serif !important;
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+  letter-spacing: .035em !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.post-head *, .post-header *, .entry-header *, .post-meta *,
+article > :first-child *, .post > :first-child *, .post-item > :first-child * {
+  white-space: normal !important;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Body copy: keep authored line breaks and deliberate spacing, but wrap
+   long runs so a poem cannot widen the post card. */
+.post-body, .entry-content, .post-content, .post-text,
+article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  color: var(--night-text) !important;
+  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
+  font-size: 13px !important;
+  line-height: 2.15 !important;
+  letter-spacing: .04em;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal;
+}
+
+.post-body p, .entry-content p, .post-content p, .post-text p {
+  margin: 0 0 1.2em;
+}
+
+/* Links and actions */
+a {
+  color: var(--night-link) !important;
+  text-decoration-color: rgba(185,208,245,.55);
+  text-underline-offset: .22em;
+}
+a:hover { color: #fff !important; }
+.post-actions, .post-foot, .entry-footer, .post-footer {
+  margin-top: 16px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(154,181,226,.18);
+  color: var(--night-muted) !important;
+  font-family: "Abel", "Noto Serif JP", serif;
+  font-size: 11px;
+  letter-spacing: .04em;
+  white-space: normal !important;
+}
+
+h1, h2, h3 {
+  color: #f5f7fb !important;
+  font-family: "Noto Serif JP", "Yu Mincho", serif !important;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .10em;
+}
+blockquote {
+  margin: 1.4em 0;
+  padding: .4em 1.1em;
+  border-left: 2px solid var(--night-accent);
+  background: rgba(0,0,0,.12);
+  color: #dce6f5;
+}
+hr { border-color: var(--night-line); }
+small, time { color: var(--night-muted); }
+input, textarea, select, button {
+  max-width: 100%;
+  border: 1px solid var(--night-line);
+  border-radius: 2px;
+  background: #202d43;
+  color: var(--night-text);
+  font: inherit;
+}
+input, textarea, select { padding: .55em .75em; }
+button { padding: .45em 1em; cursor: pointer; }
+pre, code {
+  max-width: 100%;
+  color: #dce6f5;
+  background: rgba(0,0,0,.22);
+  border-radius: 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  body { font-size: 13px !important; }
+  #postList, .post-list,
+  article, .post, .post-item {
+    width: calc(100vw - 22px) !important;
+    max-width: calc(100vw - 22px) !important;
+  }
+  article, .post, .post-item { padding: 18px 16px 20px !important; }
+  .post-body, .entry-content, .post-content, .post-text,
+  article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
+    font-size: 13px !important;
+    line-height: 2.05 !important;
+  }
+}
+
+/* Background image hosted on GitHub Pages */
+body {
+  background-image:
+    linear-gradient(rgba(13, 22, 38, 0.58), rgba(13, 22, 38, 0.58)),
+    url("https://oe2orz.github.io/diary-style/20230412180354.jpg") !important;
+  background-color: var(--night-bg) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll !important;
+  }
+}
