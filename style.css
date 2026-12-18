@@ -18,9 +18,11 @@ html, body {
   min-height: 100%;
   max-width: 100%;
   margin: 0;
-  background: var(--night-bg) !important;
   color: var(--night-text) !important;
 }
+/* 背景画像は html に描画する。body を不透明にすると画像が隠れるので透明にする */
+html { background-color: var(--night-bg) !important; }
+body { background: transparent !important; }
 body {
   min-height: 100vh;
   font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
@@ -195,9 +197,7 @@ html {
   background-attachment: fixed !important;
 }
 
-body.board-black.page-thread {
-  background: transparent !important;
-}
+/* body の透明化は上で全ページに適用済み */
 
 @media (max-width: 600px) {
   html {
