@@ -5,7 +5,7 @@
   color-scheme: dark;
   --night-bg: #1d283c;
   --night-panel: #29354a;
-  --night-panel-soft: rgba(10, 16, 30, .30); /* 記事カードの背景。4つ目の数値(0〜1)が小さいほど透ける */
+  --night-panel-soft: rgba(0, 0, 0, .14); /* 記事カードの背景。4つ目の数値(0〜1)が小さいほど透ける */
   --night-line: rgba(154, 181, 226, .30);
   --night-text: #edf1f8;
   --night-muted: #aab8cf;
@@ -53,11 +53,11 @@ article, .post, .post.first, .post-item {
   margin: 0 auto 24px !important;
   padding: 23px 26px 25px !important;
   background: var(--night-panel-soft) !important;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  border: 1px solid var(--night-line) !important;
-  border-radius: 2px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.10);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
   color: var(--night-text) !important;
   font-family: "Noto Serif JP", "Yu Mincho", serif !important;
   font-size: 13px !important;
@@ -188,6 +188,21 @@ pre, code {
    html への直接指定と、画面固定レイヤー(body::before)の両方で描く */
 :root {
   --night-sky:
+    /* 雨の筋(細い斜線を2種類重ねて不規則に) */
+    repeating-linear-gradient(103deg, rgba(190,210,255,.13) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(100deg, rgba(190,210,255,.08) 0 1px, transparent 1px 23px),
+    /* 街灯のにじみ(縁をはっきり描いておくと、ぼかした部分との差が出る) */
+    radial-gradient(circle 46px at 14% 78%, rgba(255,190,110,.55) 70%, rgba(255,190,110,0) 100%),
+    radial-gradient(circle 30px at 27% 66%, rgba(255,225,160,.50) 70%, rgba(255,225,160,0) 100%),
+    radial-gradient(circle 58px at 41% 84%, rgba(120,170,255,.45) 70%, rgba(120,170,255,0) 100%),
+    radial-gradient(circle 26px at 55% 60%, rgba(255,150,120,.45) 70%, rgba(255,150,120,0) 100%),
+    radial-gradient(circle 40px at 68% 80%, rgba(255,210,140,.50) 70%, rgba(255,210,140,0) 100%),
+    radial-gradient(circle 34px at 82% 64%, rgba(140,190,255,.45) 70%, rgba(140,190,255,0) 100%),
+    radial-gradient(circle 52px at 92% 86%, rgba(255,180,110,.50) 70%, rgba(255,180,110,0) 100%),
+    radial-gradient(circle 22px at 8% 46%, rgba(255,230,170,.45) 70%, rgba(255,230,170,0) 100%),
+    radial-gradient(circle 28px at 48% 42%, rgba(150,200,255,.35) 70%, rgba(150,200,255,0) 100%),
+    radial-gradient(circle 36px at 74% 46%, rgba(255,200,130,.35) 70%, rgba(255,200,130,0) 100%),
+    /* 夜空 */
     radial-gradient(ellipse at 30% 20%, #4d6a9c 0%, rgba(77,106,156,0) 60%),
     linear-gradient(180deg, #0e1730 0%, #18233a 50%, #04070f 100%);
 }
@@ -220,7 +235,7 @@ article > *, .post > *, .post-item > * {
 /* 記事中の表(table)も半透明に */
 table {
   border-collapse: collapse;
-  background: rgba(10, 16, 30, .25) !important;
+  background: var(--night-panel-soft) !important;
 }
 th, td {
   padding: .4em .8em;
