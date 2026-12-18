@@ -184,25 +184,10 @@ pre, code {
   }
 }
 
-/* 背景: このブログは外部画像を読み込めない(CSP)ため、CSSグラデーションで夜空風にする。
+/* 背景: このブログは外部画像を読み込めない(CSP)ため、CSSグラデーションのみ。
    html への直接指定と、画面固定レイヤー(body::before)の両方で描く */
 :root {
   --night-sky:
-    /* 雨の筋(細い斜線を2種類重ねて不規則に) */
-    repeating-linear-gradient(103deg, rgba(190,210,255,.13) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(100deg, rgba(190,210,255,.08) 0 1px, transparent 1px 23px),
-    /* 街灯のにじみ(縁をはっきり描いておくと、ぼかした部分との差が出る) */
-    radial-gradient(circle 46px at 14% 78%, rgba(255,190,110,.55) 70%, rgba(255,190,110,0) 100%),
-    radial-gradient(circle 30px at 27% 66%, rgba(255,225,160,.50) 70%, rgba(255,225,160,0) 100%),
-    radial-gradient(circle 58px at 41% 84%, rgba(120,170,255,.45) 70%, rgba(120,170,255,0) 100%),
-    radial-gradient(circle 26px at 55% 60%, rgba(255,150,120,.45) 70%, rgba(255,150,120,0) 100%),
-    radial-gradient(circle 40px at 68% 80%, rgba(255,210,140,.50) 70%, rgba(255,210,140,0) 100%),
-    radial-gradient(circle 34px at 82% 64%, rgba(140,190,255,.45) 70%, rgba(140,190,255,0) 100%),
-    radial-gradient(circle 52px at 92% 86%, rgba(255,180,110,.50) 70%, rgba(255,180,110,0) 100%),
-    radial-gradient(circle 22px at 8% 46%, rgba(255,230,170,.45) 70%, rgba(255,230,170,0) 100%),
-    radial-gradient(circle 28px at 48% 42%, rgba(150,200,255,.35) 70%, rgba(150,200,255,0) 100%),
-    radial-gradient(circle 36px at 74% 46%, rgba(255,200,130,.35) 70%, rgba(255,200,130,0) 100%),
-    /* 夜空 */
     radial-gradient(ellipse at 30% 20%, #4d6a9c 0%, rgba(77,106,156,0) 60%),
     linear-gradient(180deg, #0e1730 0%, #18233a 50%, #04070f 100%);
 }
