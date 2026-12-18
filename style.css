@@ -180,23 +180,46 @@ pre, code {
   }
 }
 
-/* Background image: apply to both the root canvas and body.
-   The previous version targeted body only; a page-level background can
-   obscure it when the root element has its own opaque background. */
-html, body {
-  background-color: var(--night-bg) !important;
+/* Background image layer: put it behind the page content rather than
+   assigning it to html and body at the same time. */
+html {
+  min-height: 100%;
+  background: #1d283c !important;
+}
+
+body {
+  position: relative !important;
+  z-index: 0 !important;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
-    linear-gradient(rgba(13, 22, 38, 0.32), rgba(13, 22, 38, 0.32)),
-    url("https://oe2orz.github.io/diary-style/20230412180354.jpg") !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+    linear-gradient(rgba(13, 22, 38, 0.28), rgba(13, 22, 38, 0.28)),
+    url("https://oe2orz.github.io/diary-style/20230412180354.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Let the page background show through common outer layout wrappers.
+   Individual post cards keep their translucent navy panel above. */
+#postList, .post-list,
+#wrap, #wrapper, #container, #main, #contents, #content, #root,
+.wrap, .wrapper, .container, .main, .contents, .content, .page, .diary,
+main {
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 @media (max-width: 600px) {
-  html, body {
-    background-attachment: scroll !important;
-    background-position: center top !important;
+  body::before {
+    background-position: center top;
   }
 }
