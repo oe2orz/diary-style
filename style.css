@@ -27,7 +27,7 @@ body {
   min-height: 100vh;
   font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
   font-size: 13px !important;
-  line-height: 2;
+  line-height: 1.7;
   letter-spacing: .035em;
   -webkit-font-smoothing: antialiased;
 }
@@ -59,7 +59,7 @@ article, .post, .post.first, .post-item {
   color: var(--night-text) !important;
   font-family: "Noto Serif JP", "Yu Mincho", serif !important;
   font-size: 13px !important;
-  line-height: 2;
+  line-height: 1.7;
   letter-spacing: .035em;
   /* Do not preserve whitespace on the card wrapper: that was allowing
      header/name spacing to behave like part of the poem. */
@@ -103,7 +103,7 @@ article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
   color: var(--night-text) !important;
   font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
   font-size: 13px !important;
-  line-height: 2.15 !important;
+  line-height: 1.8 !important;
   letter-spacing: .04em;
   white-space: pre-wrap !important;
   overflow-wrap: anywhere !important;
@@ -111,7 +111,7 @@ article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
 }
 
 .post-body p, .entry-content p, .post-content p, .post-text p {
-  margin: 0 0 1.2em;
+  margin: 0 0 .8em;
 }
 
 /* Links and actions */
@@ -136,7 +136,7 @@ h1, h2, h3 {
   color: #f5f7fb !important;
   font-family: "Noto Serif JP", "Yu Mincho", serif !important;
   font-weight: 500;
-  line-height: 1.7;
+  line-height: 1.5;
   letter-spacing: .10em;
 }
 blockquote {
@@ -178,30 +178,19 @@ pre, code {
   .post-body, .entry-content, .post-content, .post-text,
   article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
     font-size: 13px !important;
-    line-height: 2.05 !important;
+    line-height: 1.75 !important;
   }
 }
 
-/* Background image: draw it on the root canvas, not on body.
-   The HTML page has an opaque root background, so a body background can
-   remain hidden. The body is transparent to reveal this root background. */
-html {
-  min-height: 100%;
-  background-color: #1d283c !important;
+/* 背景: このブログは外部画像を読み込めない(CSP)ため、CSSグラデーションで夜空風にする */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
-    linear-gradient(rgba(13, 22, 38, 0.24), rgba(13, 22, 38, 0.24)),
-    url("https://oe2orz.github.io/diary-style/20230412180354.jpg") !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-
-/* body の透明化は上で全ページに適用済み */
-
-@media (max-width: 600px) {
-  html {
-    background-attachment: scroll !important;
-    background-position: center top !important;
-  }
+    radial-gradient(ellipse at 30% 20%, #2e4163 0%, rgba(46,65,99,0) 60%),
+    linear-gradient(180deg, #16203a 0%, #1d283c 55%, #0f1626 100%);
+  background-repeat: no-repeat;
 }
