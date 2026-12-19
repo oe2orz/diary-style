@@ -107,7 +107,7 @@ article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
   font-size: 13px !important;
   line-height: 1.5 !important;
   letter-spacing: .04em;
-  white-space: pre-wrap !important;
+  white-space: normal !important; /* pre-wrap だと <br> の後ろの実際の改行も効いて二重改行になる */
   overflow-wrap: anywhere !important;
   word-break: normal;
 }
@@ -270,4 +270,13 @@ article p, .post p, .post-item p {
 }
 article br, .post br, .post-item br {
   line-height: 1 !important;
+}
+
+/* ===== 二重改行の解消 =====
+   本文は「<br>＋実際の改行」で出力されている。pre-wrap/pre-line だと両方が改行扱いになり、
+   1行おきに空行が入ってしまう。本文は normal にして <br> の分だけ改行させる。 */
+.post .post-body,
+.post .line-text,
+.post-body p.line-text {
+  white-space: normal !important;
 }
