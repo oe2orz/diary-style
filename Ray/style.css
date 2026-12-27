@@ -1,1 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Noto+Sans+JP:wght@400;700&display=swap');
 
+/* ============================================================
+   HERO MECHANIC  ―  黒 × 黄緑 の工業パネル / 設計図風
+   - 画像は一切使わない(このブログは外部画像・data URIがCSPで禁止)。すべてCSSのグラデーション。
+   - カードは明るいパネルにしてあるので、投稿者ごとの文字色(インライン指定)もそのまま読める。
+   - 色を変えるときは下の :root の変数だけ触ればよい。
+   ============================================================ */
+
+:root {
+  --bg:         #0e1310;   /* ページ背景(黒寄りの深緑) */
+  --page-ink:   #d5e0cd;   /* ページ直下の文字(ヘッダー部分など) */
+  --lime:       #b6e500;   /* 黄緑(メイン差し色) */
+  --lime-hi:    #c8f31d;   /* 暗い面の上の黄緑 */
+  --lime-dim:   #6c8a14;   /* 枠線・暗めの黄緑 */
+  --lime-link:  #2f6b00;   /* 明るいカード内のリンク色 */
+  --panel:      #eef1ea;   /* カード背景 */
+  --ink:        #141a16;   /* カード内の本文 */
+  --ink-sub:    #566058;   /* 日時など */
+  --dark:       #121815;   /* 暗いパーツ */
+  --mono: "Share Tech Mono", "SFMono-Regular", Consolas, "Courier New", monospace;
+  --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* ---------- ページ全体: 黒地に黄緑の方眼 ---------- */
+html {
+  background-color: var(--bg) !important;
+  background-image:
+    linear-gradient(rgba(182, 229, 0, .13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 229, 0, .13) 1px, transparent 1px),
+    linear-gradient(rgba(182, 229, 0, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(182, 229, 0, .055) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgba(182, 229, 0, .14), rgba(182, 229, 0, 0) 55%) !important;
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100% !important;
+  background-attachment: scroll !important;
+}
+body {
+  background: transparent !important;
+  color: var(--page-ink) !important;
+  font-family: var(--sans) !important;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 780px;
+  margin: 0 auto !important;
+  padding: 18px 18px 56px !important;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- リンク(ページ直下=暗い面) ---------- */
+a {
+  color: var(--lime-hi);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(200, 243, 29, .6);
+}
+a:hover {
+  color: #000;
+  background: var(--lime);
+  border-bottom-color: transparent;
+}
+
+/* ---------- 区切り線 ---------- */
+hr {
+  border: 0 !important;
+  height: 0;
+  border-top: 1px dashed rgba(182, 229, 0, .38) !important;
+  margin: 14px 0 !important;
+}
+#postList > hr { display: none; }   /* カード同士の間はカードの余白で区切る */
+
+/* ---------- パンくず ---------- */
+.board-breadcrumbs ol, .breadcrumb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "//";
+  color: var(--lime);
+  margin-right: .4em;
+}
+.breadcrumb-current { font-weight: 700; color: #fff; }
+
+/* ---------- 操作バー(▼|前|次|…) ---------- */
+.btn-spacing {
+  display: block;
+  background: #1a221d;
+  color: #93a58f;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .06em;
+  padding: .4em .9em;
+  border-left: 6px solid var(--lime);
+}
+
+/* ---------- 記事カード(工業パネル) ---------- */
+.post, .post.first, .post-item, article {
+  position: relative;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 22px !important;
+  padding: 26px 30px 16px !important;
+  background-color: var(--panel) !important;
+  /* 四隅のネジ + 上の光沢 */
+  background-image:
+    radial-gradient(circle 4px at 11px 11px, #b9c1b4 0%, #b9c1b4 45%, #3a4636 55%, #3a4636 78%, rgba(58,70,54,0) 85%),
+    radial-gradient(circle 4px at calc(100% - 11px) 11px, #b9c1b4 0%, #b9c1b4 45%, #3a4636 55%, #3a4636 78%, rgba(58,70,54,0) 85%),
+    radial-gradient(circle 4px at 11px calc(100% - 11px), #b9c1b4 0%, #b9c1b4 45%, #3a4636 55%, #3a4636 78%, rgba(58,70,54,0) 85%),
+    radial-gradient(circle 4px at calc(100% - 11px) calc(100% - 11px), #b9c1b4 0%, #b9c1b4 45%, #3a4636 55%, #3a4636 78%, rgba(58,70,54,0) 85%),
+    linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 40%) !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid var(--lime-dim) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 rgba(182, 229, 0, .38) !important;   /* 黒地に映える黄緑の固い影 */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ink) !important;
+  font-family: var(--sans) !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  white-space: normal !important;
+}
+
+/* カード上端の黄緑×黒のハザードストライプ */
+.post::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(-45deg, #b6e500 0px, #b6e500 8px, #121815 8px, #121815 16px);
+  border-bottom: 1px solid #0b0f0c;
+}
+.post.first::before { height: 12px; }
+.post.first { padding-top: 32px !important; }
+
+/* カード内のリンクは明るい面用の色にする */
+.post a {
+  color: var(--lime-link);
+  border-bottom: 1px dotted rgba(47, 107, 0, .6);
+}
+.post a:hover { color: #000; background: var(--lime); }
+
+/* ---------- カード見出し(番号・名前・日時) ---------- */
+.post-head {
+  margin: 0 0 12px;
+  padding: 0 0 8px;
+  border-bottom: 1px dashed #7d8a76;
+  line-height: 1.7;
+  background: transparent !important;
+}
+.post .post-no {
+  display: inline-block;
+  min-width: 2.4em;
+  padding: 0 .55em;
+  background: var(--dark);
+  color: var(--lime-hi) !important;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-align: center;
+  border-bottom: 0 !important;
+}
+.post .post-no:hover { background: var(--lime); color: #000 !important; }
+.name {
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.time {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--ink-sub);
+}
+
+/* ---------- 本文 ---------- */
+.post-body {
+  background: transparent !important;
+  white-space: normal !important;   /* <br>＋実際の改行の二重改行を防ぐ */
+}
+.post-body p, .line-text {
+  margin: 0 0 .4em !important;
+  font-size: 14px;
+  line-height: 1.6 !important;
+  white-space: normal !important;
+  background: transparent !important;
+}
+/* 引用(> から始まる行) */
+.quote-text {
+  display: inline;
+  padding-left: .6em;
+  border-left: 3px solid #7aa800;
+  background: linear-gradient(90deg, rgba(150, 200, 0, .20), rgba(150, 200, 0, 0) 70%);
+  color: #3f4a40;
+}
+
+/* ---------- 操作リンク(削除・編集) ---------- */
+.post-actions {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed #7d8a76;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--ink-sub);
+  background: transparent !important;
+}
+.post .post-actions a { color: var(--ink-sub); border-bottom: 1px dotted #8c9886; }
+.post .post-actions a:hover { color: #000; background: var(--lime); }
+
+/* ---------- フッター ---------- */
+.foot, .per-page {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: #93a58f;
+}
+.per-page .current { color: #fff; font-weight: 700; border-bottom: 2px solid var(--lime); }
+.relock-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--lime-hi);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.relock-btn:hover { background: var(--lime); color: #000; }
+.relock-form { display: inline; margin: 0; }
+
+/* ---------- スマホ ---------- */
+@media (max-width: 600px) {
+  body { padding: 12px 10px 40px !important; font-size: 13px; }
+  .post, .post.first, .post-item, article {
+    padding: 24px 18px 14px !important;
+    box-shadow: 3px 3px 0 rgba(182, 229, 0, .38) !important;
+  }
+  .post-body p, .line-text { font-size: 13px; }
+}
