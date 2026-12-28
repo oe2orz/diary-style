@@ -1,312 +1,321 @@
-@charset "UTF-8";
-@import url('https://fonts.googleapis.com/css2?family=Abel&family=Noto+Serif+JP:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap');
+
+/* ============================================================
+   TIME MAGE'S WORKSHOP ― 時魔道士の工房
+   星の夜空 / 時計の文字盤 / 真鍮の二重枠 / 真空管の橙の光
+   - 画像は一切使わない(このブログは外部画像・data URIがCSPで禁止)。すべてCSSのグラデーション。
+   - 色を変えるときは下の :root の変数だけ触ればよい(星・時計の色は直書きなので、そこは検索して置換)。
+   ============================================================ */
 
 :root {
-  color-scheme: dark;
-  --night-bg: #1d283c;
-  --night-panel: #29354a;
-  --night-panel-soft: rgba(0, 0, 0, .14); /* 記事カードの背景。4つ目の数値(0〜1)が小さいほど透ける */
-  --night-line: rgba(154, 181, 226, .30);
-  --night-text: #edf1f8;
-  --night-muted: #aab8cf;
-  --night-accent: #9ab5e2;
-  --night-link: #b9d0f5;
+  --paper:   #eadfc6;   /* 本文 */
+  --paper-sub:#a99a78;  /* 日時・操作リンク */
+  --gold:    #ffcf7a;   /* リンク・番号 */
+  --amber:   #ffb44a;   /* 橙の光 */
+  --brass:   #8a6a2e;   /* 真鍮の枠 */
+  --card:    rgba(12, 14, 34, .80);
+  --serif: "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 
-* , *::before, *::after { box-sizing: border-box; }
-html, body {
-  min-height: 100%;
-  max-width: 100%;
-  margin: 0;
-  color: var(--night-text) !important;
-}
-/* 背景画像は html に描画する。body を不透明にすると画像が隠れるので透明にする */
-html { background-color: var(--night-bg) !important; }
-body { background: transparent !important; }
-body {
-  min-height: 100vh;
-  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
-  font-size: 13px !important;
-  line-height: 1.55;
-  letter-spacing: .035em;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* The page's post column. */
-#postList, .post-list {
-  width: min(760px, calc(100vw - 36px)) !important;
-  max-width: calc(100vw - 36px) !important;
-  margin: 0 auto !important;
-  padding: 34px 0 64px !important;
-  color: var(--night-text);
-}
-
-/* Make the lead post and replies use the same centered column.
-   In the supplied screenshot, the lead post was an article-sized block
-   spanning the viewport while the reply cards were much narrower. */
-article, .post, .post.first, .post-item {
-  display: block;
-  box-sizing: border-box !important;
-  width: min(760px, calc(100vw - 36px)) !important;
-  max-width: calc(100vw - 36px) !important;
-  min-width: 0 !important;
-  margin: 0 auto 24px !important;
-  padding: 23px 26px 25px !important;
-  background: var(--night-panel-soft) !important;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border: 0 !important;
-  border-radius: 0;
-  box-shadow: none;
-  color: var(--night-text) !important;
-  font-family: "Noto Serif JP", "Yu Mincho", serif !important;
-  font-size: 13px !important;
-  line-height: 1.55;
-  letter-spacing: .035em;
-  /* Do not preserve whitespace on the card wrapper: that was allowing
-     header/name spacing to behave like part of the poem. */
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-}
-
-/* Metadata stays in normal reading order; no flex distribution across
-   the entire card width. */
-.post-head, .post-header, .entry-header, .post-meta,
-article > :first-child, .post > :first-child, .post-item > :first-child {
-  display: block !important;
-  width: 100%;
-  max-width: 100%;
-  margin: 0 0 16px !important;
-  padding: 0 0 9px !important;
-  border-bottom: 1px solid var(--night-line);
-  color: var(--night-muted) !important;
-  font-family: "Abel", "Noto Serif JP", serif !important;
-  font-size: 12px !important;
-  line-height: 1.5 !important;
-  letter-spacing: .035em !important;
-  text-align: left !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-.post-head *, .post-header *, .entry-header *, .post-meta *,
-article > :first-child *, .post > :first-child *, .post-item > :first-child * {
-  white-space: normal !important;
-  word-break: normal;
-  overflow-wrap: anywhere;
-}
-
-/* Body copy: keep authored line breaks and deliberate spacing, but wrap
-   long runs so a poem cannot widen the post card. */
-.post-body, .entry-content, .post-content, .post-text,
-article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  color: var(--night-text) !important;
-  font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif !important;
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-  letter-spacing: .04em;
-  white-space: normal !important; /* pre-wrap だと <br> の後ろの実際の改行も効いて二重改行になる */
-  overflow-wrap: anywhere !important;
-  word-break: normal;
-}
-
-.post-body p, .entry-content p, .post-content p, .post-text p {
-  margin: 0 0 .4em;
-}
-
-/* Links and actions */
-a {
-  color: var(--night-link) !important;
-  text-decoration-color: rgba(185,208,245,.55);
-  text-underline-offset: .22em;
-}
-a:hover { color: #fff !important; }
-.post-actions, .post-foot, .entry-footer, .post-footer {
-  margin-top: 16px;
-  padding-top: 9px;
-  border-top: 1px solid rgba(154,181,226,.18);
-  color: var(--night-muted) !important;
-  font-family: "Abel", "Noto Serif JP", serif;
-  font-size: 11px;
-  letter-spacing: .04em;
-  white-space: normal !important;
-}
-
-h1, h2, h3 {
-  color: #f5f7fb !important;
-  font-family: "Noto Serif JP", "Yu Mincho", serif !important;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: .10em;
-}
-blockquote {
-  margin: 1.4em 0;
-  padding: .4em 1.1em;
-  border-left: 2px solid var(--night-accent);
-  background: rgba(0,0,0,.12);
-  color: #dce6f5;
-}
-hr { border-color: var(--night-line); }
-small, time { color: var(--night-muted); }
-input, textarea, select, button {
-  max-width: 100%;
-  border: 1px solid var(--night-line);
-  border-radius: 2px;
-  background: #202d43;
-  color: var(--night-text);
-  font: inherit;
-}
-input, textarea, select { padding: .55em .75em; }
-button { padding: .45em 1em; cursor: pointer; }
-pre, code {
-  max-width: 100%;
-  color: #dce6f5;
-  background: rgba(0,0,0,.22);
-  border-radius: 2px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 600px) {
-  body { font-size: 13px !important; }
-  #postList, .post-list,
-  article, .post, .post-item {
-    width: calc(100vw - 22px) !important;
-    max-width: calc(100vw - 22px) !important;
-  }
-  article, .post, .post.first, .post-item { padding: 18px 16px 20px !important; }
-  .post-body, .entry-content, .post-content, .post-text,
-  article > :nth-child(2), .post > :nth-child(2), .post-item > :nth-child(2) {
-    font-size: 13px !important;
-    line-height: 1.5 !important;
-  }
-}
-
-/* 背景: このブログは外部画像を読み込めない(CSP)ため、CSSグラデーションのみ。
-   html への直接指定と、画面固定レイヤー(body::before)の両方で描く */
-:root {
-  --night-sky:
-    /* 深海の泡。中は透けて、縁がぼんやり光り、左上に反射がある。右下から3本の筋になって立ちのぼり、上へ行くほど大きい。
-       1個の泡 = 本体 + 左上の反射 (+ 大きい泡は右下の照り返し)。
-       radial-gradient(circle 半径 at 横位置% 縦位置%, ...) の数値で大きさ・位置が変わる。消すときは同じ位置の2〜3行をまとめて消す */
-    radial-gradient(circle 3px at 90% 94%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(90% - 1px) calc(94% - 1px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 5px at 88% 87%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(88% - 2px) calc(87% - 2px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 7px at 91% 79%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(91% - 3px) calc(79% - 3px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 10px at 86% 69%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 3px 2px at calc(86% - 4px) calc(69% - 4px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 2px at calc(86% + 5px) calc(69% + 5px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 14px at 89% 57%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 4px 2px at calc(89% - 5px) calc(57% - 6px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 3px at calc(89% + 7px) calc(57% + 7px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 19px at 84% 43%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 5px 3px at calc(84% - 7px) calc(43% - 8px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 4px at calc(84% + 10px) calc(43% + 10px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 22px at 87% 27%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 6px 3px at calc(87% - 8px) calc(27% - 9px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 4px at calc(87% + 11px) calc(27% + 11px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 3px at 72% 96%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(72% - 1px) calc(96% - 1px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 4px at 74% 90%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(74% - 2px) calc(90% - 2px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 6px at 70% 82%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(70% - 2px) calc(82% - 3px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 9px at 73% 72%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(73% - 3px) calc(72% - 4px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 2px at calc(73% + 4px) calc(72% + 4px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 12px at 68% 60%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 3px 2px at calc(68% - 5px) calc(60% - 5px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 2px at calc(68% + 6px) calc(60% + 6px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 17px at 71% 46%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 4px 3px at calc(71% - 6px) calc(46% - 7px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 3px at calc(71% + 8px) calc(46% + 8px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 3px at 56% 92%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(56% - 1px) calc(92% - 1px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 5px at 58% 84%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(58% - 2px) calc(84% - 2px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 7px at 54% 74%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(54% - 3px) calc(74% - 3px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 11px at 57% 62%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 3px 2px at calc(57% - 4px) calc(62% - 5px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 2px at calc(57% + 6px) calc(62% + 6px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 4px at 30% 88%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(30% - 2px) calc(88% - 2px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 6px at 22% 76%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(22% - 2px) calc(76% - 3px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 9px at 34% 64%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(34% - 3px) calc(64% - 4px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 2px at calc(34% + 4px) calc(64% + 4px), rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 3px at 12% 92%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(12% - 1px) calc(92% - 1px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(circle 5px at 40% 95%, rgba(210,235,255,.02) 0%, rgba(210,235,255,.04) 55%, rgba(210,235,255,.10) 78%, rgba(210,235,255,.24) 90%, rgba(210,235,255,.07) 97%, rgba(210,235,255,0) 100%),
-    radial-gradient(ellipse 2px 1px at calc(40% - 2px) calc(95% - 2px), rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 100%),
-    radial-gradient(ellipse at 30% 20%, #4d6a9c 0%, rgba(77,106,156,0) 60%),
-    linear-gradient(180deg, #0e1730 0%, #18233a 50%, #04070f 100%);
-}
+/* ---------- 夜空(土台) ---------- */
 html {
-  background-color: #1d283c !important;
-  background-image: var(--night-sky) !important;
+  background-color: #060919 !important;
+  background-image:
+    radial-gradient(circle at 84% 16%, rgba(255, 170, 60, .16), rgba(255, 170, 60, 0) 42%),
+    linear-gradient(180deg, #060919, #0d1230 55%, #1b1426) !important;
   background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
   background-attachment: fixed !important;
-  background-size: cover !important;
 }
+body {
+  background: transparent !important;
+  color: var(--paper) !important;
+  font-family: var(--serif) !important;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 780px;
+  margin: 0 auto !important;
+  padding: 18px 18px 56px !important;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 星(画面に固定) ---------- */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--night-sky) no-repeat;
+  background-image:
+    radial-gradient(circle 2.2px at 92.1% 28.9%, rgba(255,244,214,0.46), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 53.3% 32.9%, rgba(255,244,214,0.73), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 54.3% 68.5%, rgba(255,244,214,0.67), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 24.2% 37.4%, rgba(255,244,214,0.7), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 5.4% 68.4%, rgba(255,244,214,0.58), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 80.7% 12.3%, rgba(255,244,214,0.61), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 68.9% 64.4%, rgba(255,244,214,0.64), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 90.8% 37.2%, rgba(255,244,214,0.52), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 33.2% 15.3%, rgba(255,244,214,0.5), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 29.5% 93.7%, rgba(255,244,214,0.63), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 87.8% 5.9%, rgba(255,244,214,0.49), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 50.9% 42.1%, rgba(255,244,214,0.45), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 5.5% 36.5%, rgba(255,244,214,0.52), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 92.4% 51.5%, rgba(255,244,214,0.43), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 28.4% 36.4%, rgba(255,244,214,0.56), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 53.2% 61.4%, rgba(255,244,214,0.47), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 45.8% 86.3%, rgba(255,244,214,0.67), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 51.6% 50.5%, rgba(255,244,214,0.69), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 39.7% 70.8%, rgba(255,244,214,0.48), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 35.1% 33.1%, rgba(255,244,214,0.55), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 87.8% 11.1%, rgba(255,244,214,0.76), rgba(255,244,214,0)),
+    radial-gradient(circle 2.2px at 40.7% 15.4%, rgba(255,244,214,0.39), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 22.0% 63.2%, rgba(255,244,214,0.42), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 59.3% 13.8%, rgba(255,244,214,0.81), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 89.1% 88.5%, rgba(255,244,214,0.8), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 27.5% 1.0%, rgba(255,244,214,0.47), rgba(255,244,214,0)),
+    radial-gradient(circle 2.2px at 0.2% 61.7%, rgba(255,244,214,0.47), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 48.9% 68.8%, rgba(255,244,214,0.47), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 23.5% 37.4%, rgba(255,244,214,0.8), rgba(255,244,214,0)),
+    radial-gradient(circle 2.2px at 48.9% 0.3%, rgba(255,244,214,0.81), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 92.2% 2.1%, rgba(255,244,214,0.8), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 96.9% 56.5%, rgba(255,244,214,0.69), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 22.3% 20.9%, rgba(255,244,214,0.63), rgba(255,244,214,0)),
+    radial-gradient(circle 2.2px at 76.9% 70.1%, rgba(255,244,214,0.71), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 3.3% 11.0%, rgba(255,244,214,0.81), rgba(255,244,214,0)),
+    radial-gradient(circle 2.2px at 68.8% 89.3%, rgba(255,244,214,0.37), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 86.1% 99.3%, rgba(255,244,214,0.83), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 42.0% 24.8%, rgba(255,244,214,0.71), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 39.8% 23.5%, rgba(255,244,214,0.55), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 55.9% 35.1%, rgba(255,244,214,0.66), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 33.5% 72.5%, rgba(255,244,214,0.56), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 31.2% 98.5%, rgba(255,244,214,0.85), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 87.2% 91.8%, rgba(255,244,214,0.45), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 13.5% 49.7%, rgba(255,244,214,0.63), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 94.6% 48.2%, rgba(255,244,214,0.44), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 16.6% 66.3%, rgba(255,244,214,0.61), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 50.7% 75.7%, rgba(255,244,214,0.53), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 2.6% 29.9%, rgba(255,244,214,0.62), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 72.3% 29.1%, rgba(255,244,214,0.47), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 42.9% 7.5%, rgba(255,244,214,0.74), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 91.5% 91.0%, rgba(255,244,214,0.69), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 2.5% 76.2%, rgba(255,244,214,0.65), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 89.8% 3.7%, rgba(255,244,214,0.42), rgba(255,244,214,0)),
+    radial-gradient(circle 2.2px at 10.8% 8.5%, rgba(255,244,214,0.35), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 94.6% 19.2%, rgba(255,244,214,0.42), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 67.5% 24.3%, rgba(255,244,214,0.58), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 42.3% 67.4%, rgba(255,244,214,0.74), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 41.6% 6.1%, rgba(255,244,214,0.47), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 97.4% 15.2%, rgba(255,244,214,0.81), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 12.2% 21.0%, rgba(255,244,214,0.65), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 7.8% 27.3%, rgba(255,244,214,0.67), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 48.1% 99.4%, rgba(255,244,214,0.39), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 31.4% 0.4%, rgba(255,244,214,0.35), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 9.1% 23.4%, rgba(255,244,214,0.81), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 76.4% 43.7%, rgba(255,244,214,0.78), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 80.1% 66.2%, rgba(255,244,214,0.64), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 40.7% 49.7%, rgba(255,244,214,0.6), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 72.2% 66.5%, rgba(255,244,214,0.67), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 88.5% 84.5%, rgba(255,244,214,0.84), rgba(255,244,214,0)),
+    radial-gradient(circle 1.2px at 48.7% 95.7%, rgba(255,244,214,0.84), rgba(255,244,214,0));
 }
+
+/* ---------- 時計の文字盤(画面右上に固定) ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 84% 16%, rgba(255,200,110,0) 0, rgba(255,200,110,0) 89px, rgba(255,200,110,.45) 89px, rgba(255,200,110,.45) 90px, rgba(255,200,110,0) 90px),
+    repeating-conic-gradient(from 0deg at 84% 16%, rgba(255,200,110,.65) 0deg, rgba(255,200,110,.65) 1.2deg, rgba(255,200,110,0) 1.2deg, rgba(255,200,110,0) 30deg),
+    repeating-conic-gradient(from 0deg at 84% 16%, rgba(255,200,110,.30) 0deg, rgba(255,200,110,.30) .5deg, rgba(255,200,110,0) .5deg, rgba(255,200,110,0) 6deg);
+  -webkit-mask: radial-gradient(circle at 84% 16%, transparent 0, transparent 66px, #000 66px, #000 90px, transparent 90px);
+  mask: radial-gradient(circle at 84% 16%, transparent 0, transparent 66px, #000 66px, #000 90px, transparent 90px);
+}
+
+/* ---------- リンク ---------- */
+a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(255, 207, 122, .55);
+}
+a:hover {
+  color: #000;
+  background: var(--amber);
+  border-bottom-color: transparent;
+}
+
+/* ---------- 区切り線 ---------- */
+hr {
+  border: 0 !important;
+  height: 0;
+  border-top: 1px dashed rgba(214, 168, 80, .35) !important;
+  margin: 14px 0 !important;
+}
+#postList > hr { display: none; }   /* カード同士の間はカードの余白で区切る */
+
+/* ---------- パンくず ---------- */
+.board-breadcrumbs ol, .breadcrumb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "◇";
+  color: var(--amber);
+  margin-right: .4em;
+}
+.breadcrumb-current { font-weight: 700; color: #fff; }
+
+/* ---------- 操作バー(▼|前|次|…) ---------- */
+.btn-spacing {
+  display: block;
+  background: var(--card);
+  color: #c9b184;
+  letter-spacing: .12em;
+  text-align: center;
+  padding: .4em .9em;
+  border-top: 1px solid var(--brass);
+  border-bottom: 1px solid var(--brass);
+}
+
+/* ---------- 記事カード(真鍮の二重枠) ---------- */
+.post, .post.first, .post-item {
+  position: relative;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 24px !important;
+  padding: 26px 30px 16px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--brass) !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 0 0 3px rgba(12, 14, 34, .80),
+    inset 0 0 0 4px rgba(214, 168, 80, .42),
+    0 0 26px rgba(255, 170, 60, .10) !important;
+  color: var(--paper) !important;
+  font-family: var(--serif) !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  white-space: normal !important;
+}
+/* 上辺の細い光 = 真空管のフィラメント */
+.post::before {
+  content: "";
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,180,74,0), #ffb44a, rgba(255,180,74,0));
+  box-shadow: 0 0 10px #ffb44a;
+}
+
+/* ---------- カード見出し(番号・名前・日時) ---------- */
+.post-head {
+  margin: 0 0 12px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(214, 168, 80, .35);
+  line-height: 1.7;
+  background: transparent !important;
+}
+.post .post-no {
+  display: inline-block;
+  min-width: 2.2em;
+  padding: 0 .5em;
+  margin-right: .3em;
+  text-align: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--gold) !important;
+  background: rgba(255, 170, 60, .08);
+  border: 1px solid var(--brass) !important;
+}
+.post .post-no:hover { background: var(--amber); color: #000 !important; }
+.name { font-weight: 700; color: #f5ecd7; letter-spacing: .03em; }
+.time { font-size: 12px; letter-spacing: .06em; color: var(--paper-sub); }
+
+/* ---------- 本文 ---------- */
+.post-body {
+  background: transparent !important;
+  white-space: normal !important;   /* <br>＋実際の改行の二重改行を防ぐ */
+}
+.post-body p, .line-text {
+  margin: 0 0 .4em !important;
+  font-size: 14px;
+  line-height: 1.6 !important;
+  white-space: normal !important;
+  background: transparent !important;
+}
+
+/* ---- 文字色の統一 ----
+   暗いカードの上では、投稿者が指定した暗い文字色(濃紺など)が読めなくなるため、本文は一色に揃える。
+   投稿者の文字色をそのまま出したい場合は、このブロック(次の2ルール)を丸ごと消す。 */
+.line-text, .line-text * { color: var(--paper) !important; }
+.post .line-text .quote-text { color: #cdbf9f !important; }
+
+/* 引用(> から始まる行) */
+.quote-text {
+  display: inline;
+  padding-left: .6em;
+  border-left: 3px solid var(--amber);
+  background: linear-gradient(90deg, rgba(255, 170, 60, .16), rgba(255, 170, 60, 0) 75%);
+}
+
+/* ---------- 操作リンク(削除・編集) ---------- */
+.post-actions {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(214, 168, 80, .35);
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--paper-sub);
+  background: transparent !important;
+}
+.post .post-actions a { color: var(--paper-sub); border-bottom: 1px dotted #7d6f55; }
+.post .post-actions a:hover { color: #000; background: var(--amber); }
+
+/* ---------- フッター ---------- */
+.foot, .per-page {
+  font-size: 12px;
+  letter-spacing: .05em;
+  color: var(--paper-sub);
+}
+.per-page .current { color: #fff; font-weight: 700; border-bottom: 2px solid var(--amber); }
+.relock-btn {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--gold);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.relock-btn:hover { background: var(--amber); color: #000; }
+.relock-form { display: inline; margin: 0; }
+
+/* ---------- スマホ ---------- */
 @media (max-width: 600px) {
   html { background-attachment: scroll !important; }
-}
-
-/* カードの内側の要素が不透明だと透けないので、背景を消す */
-.post-head, .post-header, .entry-header, .post-meta, .post-body, .entry-content,
-.post-content, .post-text, .post-actions, .post-foot, .entry-footer, .post-footer,
-article > *, .post > *, .post-item > * {
-  background: transparent !important;
-}
-
-/* 記事中の表(table)も半透明に */
-table {
-  border-collapse: collapse;
-  background: var(--night-panel-soft) !important;
-}
-th, td {
-  padding: .4em .8em;
-  border: 1px solid var(--night-line) !important;
-  background: transparent !important;
-}
-th { background: rgba(154, 181, 226, .12) !important; }
-
-/* ===== 行間の強制詰め =====
-   このブログの本文のクラス名が分からないため、記事カードの中身すべてに行間を効かせる。
-   数値を変えれば全体の行間が変わる(1.5 → 1.4 など) */
-article, .post, .post.first, .post-item {
-  line-height: 1.5 !important;
-}
-article *, .post *, .post-item * {
-  line-height: inherit !important;
-}
-article p, .post p, .post-item p {
-  margin-top: 0 !important;
-  margin-bottom: .4em !important;
-}
-article br, .post br, .post-item br {
-  line-height: 1 !important;
-}
-
-/* ===== 二重改行の解消 =====
-   本文は「<br>＋実際の改行」で出力されている。pre-wrap/pre-line だと両方が改行扱いになり、
-   1行おきに空行が入ってしまう。本文は normal にして <br> の分だけ改行させる。 */
-.post .post-body,
-.post .line-text,
-.post-body p.line-text {
-  white-space: normal !important;
+  body { padding: 12px 10px 40px !important; font-size: 13px; }
+  .post, .post.first, .post-item { padding: 24px 18px 14px !important; }
+  .post-body p, .line-text { font-size: 13px; }
+  /* 時計は小さく */
+  body::after {
+    background:
+      radial-gradient(circle at 84% 12%, rgba(255,200,110,0) 0, rgba(255,200,110,0) 55px, rgba(255,200,110,.45) 55px, rgba(255,200,110,.45) 56px, rgba(255,200,110,0) 56px),
+      repeating-conic-gradient(from 0deg at 84% 12%, rgba(255,200,110,.65) 0deg, rgba(255,200,110,.65) 1.2deg, rgba(255,200,110,0) 1.2deg, rgba(255,200,110,0) 30deg),
+      repeating-conic-gradient(from 0deg at 84% 12%, rgba(255,200,110,.30) 0deg, rgba(255,200,110,.30) .5deg, rgba(255,200,110,0) .5deg, rgba(255,200,110,0) 6deg);
+    -webkit-mask: radial-gradient(circle at 84% 12%, transparent 0, transparent 41px, #000 41px, #000 56px, transparent 56px);
+    mask: radial-gradient(circle at 84% 12%, transparent 0, transparent 41px, #000 41px, #000 56px, transparent 56px);
+  }
 }
