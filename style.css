@@ -31,7 +31,7 @@ body {
   background: transparent !important;
   color: var(--paper) !important;
   font-family: var(--serif) !important;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.7;
   max-width: 780px;
   margin: 0 auto !important;
@@ -199,7 +199,7 @@ hr {
   display: flex;
   flex-wrap: wrap;
   gap: .4em;
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: .06em;
 }
 .breadcrumb-item + .breadcrumb-item::before {
@@ -212,7 +212,7 @@ hr {
 /* ---------- 操作バー(▼|前|次|…) ---------- */
 .btn-spacing {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   background: var(--card);
   color: #c9b184;
   letter-spacing: .12em;
@@ -239,7 +239,7 @@ hr {
     0 0 26px rgba(255, 170, 60, .10) !important;
   color: var(--paper) !important;
   font-family: var(--serif) !important;
-  font-size: 16px !important;
+  font-size: 15px !important;
   line-height: 1.7 !important;
   white-space: normal !important;
 }
@@ -261,7 +261,7 @@ hr {
   padding: 0 0 8px;
   border-bottom: 1px solid rgba(214, 168, 80, .35);
   line-height: 1.7;
-  font-size: 15px;
+  font-size: 14px;
   background: transparent !important;
 }
 .post .post-no {
@@ -271,14 +271,14 @@ hr {
   margin-right: .3em;
   text-align: center;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--gold) !important;
   background: rgba(255, 170, 60, .08);
   border: 1px solid var(--brass) !important;
 }
 .post .post-no:hover { background: var(--amber); color: #000 !important; }
 .name { font-weight: 700; color: #f5ecd7; letter-spacing: .03em; }
-.time { font-size: 14px; letter-spacing: .06em; color: var(--paper-sub); }
+.time { font-size: 13px; letter-spacing: .06em; color: var(--paper-sub); }
 
 /* ---------- 本文 ---------- */
 .post-body {
@@ -287,7 +287,7 @@ hr {
 }
 .post-body p, .line-text {
   margin: 0 0 .4em !important;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.7 !important;
   letter-spacing: .02em;
   white-space: normal !important;
@@ -314,7 +314,7 @@ hr {
   padding-top: 6px;
   border-top: 1px dashed rgba(214, 168, 80, .35);
   text-align: right;
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: .06em;
   color: var(--paper-sub);
   background: transparent !important;
@@ -324,14 +324,14 @@ hr {
 
 /* ---------- フッター ---------- */
 .foot, .per-page {
-  font-size: 14px;
+  font-size: 13px;
   letter-spacing: .05em;
   color: var(--paper-sub);
 }
 .per-page .current { color: #fff; font-weight: 700; border-bottom: 2px solid var(--amber); }
 .relock-btn {
   font-family: inherit;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--gold);
   background: none;
   border: 0;
@@ -344,9 +344,9 @@ hr {
 /* ---------- スマホ ---------- */
 @media (max-width: 600px) {
   html { background-attachment: scroll !important; }
-  body { padding: 12px 10px 40px !important; font-size: 14px; }
+  body { padding: 12px 10px 40px !important; font-size: 13px; }
   .post, .post.first, .post-item { padding: 24px 18px 14px !important; }
-  .post-body p, .line-text { font-size: 15px; }
+  .post-body p, .line-text { font-size: 14px; }
   /* 時計(スマホ用。PCの約62%の大きさ) */
   body::after {
     background:
