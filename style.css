@@ -372,22 +372,6 @@ hr {
   }
 }
 
-/* 豪奢版追加: 左下の小さい時計・星の層・操作バーの真鍮光沢 */
-body::after {
-  background:
-    radial-gradient(circle at 84% 22%, rgba(255,200,110,0) 0 178px, rgba(255,200,110,.45) 178px 180px, rgba(255,200,110,0) 180px),
-    repeating-conic-gradient(from 0deg at 84% 22%, rgba(255,200,110,.65) 0deg 1.2deg, rgba(255,200,110,0) 1.2deg 30deg),
-    repeating-conic-gradient(from 0deg at 84% 22%, rgba(255,200,110,.30) 0deg .5deg, rgba(255,200,110,0) .5deg 6deg),
-    radial-gradient(circle at 8% 92%, rgba(255,200,110,0) 0 108px, rgba(255,200,110,.40) 108px 110px, rgba(255,200,110,0) 110px),
-    repeating-conic-gradient(from 0deg at 8% 92%, rgba(255,200,110,.55) 0deg 1.2deg, rgba(255,200,110,0) 1.2deg 30deg),
-    repeating-conic-gradient(from 0deg at 8% 92%, rgba(255,200,110,.25) 0deg .5deg, rgba(255,200,110,0) .5deg 6deg) !important;
-  -webkit-mask:
-    radial-gradient(circle at 84% 22%, transparent 0 132px, #000 132px 180px, transparent 180px),
-    radial-gradient(circle at 8% 92%, transparent 0 78px, #000 78px 110px, transparent 110px) !important;
-  mask:
-    radial-gradient(circle at 84% 22%, transparent 0 132px, #000 132px 180px, transparent 180px),
-    radial-gradient(circle at 8% 92%, transparent 0 78px, #000 78px 110px, transparent 110px) !important;
-}
 .btn-spacing {
   background: linear-gradient(180deg, rgba(255,220,150,.28), rgba(138,106,46,.35) 55%, rgba(12,14,34,.85)) !important;
   border-top: 1px solid rgba(255,207,122,.8) !important;
