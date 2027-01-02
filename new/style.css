@@ -713,3 +713,61 @@ a.hitoiro-plain:hover {
 .hitoiro-title input[type="text"] {
   font-size: 13px !important;
 }
+
+/* =========================================================
+   実DOM確定: .title の中に h2(日記名) と p.title_text(注意書き) が同居している。
+   大きくするのは h2 だけで、注意書きは通常文の大きさに戻す。
+   ========================================================= */
+.hitoiro-title {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+}
+.hitoiro-title h1,
+.hitoiro-title h2,
+.title h1,
+.title h2 {
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--mono) !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em !important;
+  text-indent: 0.34em !important;
+  line-height: 1.4 !important;
+  text-shadow:
+    0 0 14px rgba(54, 214, 200, 0.55),
+    0 0 32px rgba(54, 214, 200, 0.2) !important;
+}
+.hitoiro-title h1 p,
+.hitoiro-title h2 p,
+.title h1 p,
+.title h2 p {
+  margin: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+.title .title_text,
+.hitoiro-title .title_text {
+  margin: 14px 0 0 !important;
+  color: var(--ink-soft) !important;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-indent: 0 !important;
+  line-height: 1.7 !important;
+  text-shadow: none !important;
+}
+@media (max-width: 520px) {
+  .hitoiro-title h1,
+  .hitoiro-title h2,
+  .title h1,
+  .title h2 {
+    font-size: 24px !important;
+    letter-spacing: 0.24em !important;
+    text-indent: 0.24em !important;
+  }
+}
