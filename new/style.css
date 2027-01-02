@@ -771,3 +771,93 @@ a.hitoiro-plain:hover {
     text-indent: 0.24em !important;
   }
 }
+
+/* h2 の中の p(日記名そのもの)は通常文リセットの対象外にして大きく保つ */
+.hitoiro-title h1 p,
+.hitoiro-title h2 p,
+.title h1 p,
+.title h2 p {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em !important;
+  text-indent: 0.34em !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 520px) {
+  .hitoiro-title h1 p,
+  .hitoiro-title h2 p,
+  .title h1 p,
+  .title h2 p {
+    font-size: 24px !important;
+    letter-spacing: 0.24em !important;
+    text-indent: 0.24em !important;
+  }
+}
+
+/* タイトルパネルの縦幅を詰める(注意書き3行が中に入る分、余白を削る) */
+.hitoiro-title,
+.title {
+  padding: 20px 24px 34px !important;
+  margin-bottom: 16px !important;
+}
+.hitoiro-title::before {
+  margin-bottom: 6px !important;
+}
+.hitoiro-title h1,
+.hitoiro-title h2,
+.title h1,
+.title h2,
+.hitoiro-title h1 p,
+.hitoiro-title h2 p,
+.title h1 p,
+.title h2 p {
+  line-height: 1.25 !important;
+}
+.title .title_text,
+.hitoiro-title .title_text {
+  margin-top: 10px !important;
+  line-height: 1.6 !important;
+}
+
+/* タイトルパネル内の大きな空きを潰す(サイト側の余白が残っている分) */
+.hitoiro-title,
+.title {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.hitoiro-title > *,
+.title > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.hitoiro-title hr,
+.title hr {
+  margin: 12px auto !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line-bright) !important;
+}
+.title .title_text,
+.hitoiro-title .title_text {
+  margin-top: 10px !important;
+}
+/* >>2 みたいな小さなリンクがボタン箱にならないように */
+.title a,
+.hitoiro-title a {
+  display: inline !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  letter-spacing: 0.02em !important;
+}
+.title h2 a,
+.hitoiro-title h2 a,
+.title h1 a,
+.hitoiro-title h1 a {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em !important;
+}
