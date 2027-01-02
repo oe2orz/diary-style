@@ -1,405 +1,574 @@
-:root {
-  --bg-chassis: #06090c;
-  --bg-panel: #0e151c;
-  --bg-panel-alt: #121c24;
-  --bg-slot: #080c10;
-  --ink-main: #e2eff2;
-  --ink-soft: #7f9ba6;
-  --ink-dim: #4c6470;
-  --acc-cyan: #36d6c8;
-  --acc-cyan-glow: rgba(54, 214, 200, 0.45);
-  --acc-green: #4ade80;
-  --acc-amber: #f59e0b;
-  --acc-red: #ef4444;
-  --line-dark: #1d2c36;
-  --line-lit: #2c4654;
-  --max-w: 720px;
-}
+/* =========================================================
+       HITOIRO - DESIGN #4: ANALOG MIXER / FREQUENCY METER
+       Pure CSS Only (No external images, no SVG, no JS)
+       ========================================================= */
+    :root {
+      --bg: #070b0f;
+      --panel: #0c141c;
+      --panel-alt: #0f1b26;
+      --panel-deep: #060a0e;
+      --ink: #e2f1f5;
+      --ink-soft: #7f9ba8;
+      --acc: #36d6c8;
+      --acc-bright: #7af7eb;
+      --acc-dim: rgba(54, 214, 200, 0.18);
+      --acc-glow: rgba(54, 214, 200, 0.45);
+      --warn: #e8b04b;
+      --peak: #f05a68;
+      --line: #1e3340;
+      --line-bright: #2e5266;
+      --max-w: 720px;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
 
-* {
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-html {
-  scroll-behavior: smooth;
-  background: var(--bg-chassis);
-}
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
 
-html,
-body {
-  margin: 0 !important;
-  padding: 36px 16px 84px !important;
-  background-color: var(--bg-chassis) !important;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(54, 214, 200, 0.08) 0%, transparent 50%),
-    linear-gradient(rgba(54, 214, 200, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(54, 214, 200, 0.045) 1px, transparent 1px),
-    linear-gradient(rgba(54, 214, 200, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(54, 214, 200, 0.018) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 96px 96px, 96px 96px, 24px 24px, 24px 24px !important;
-  background-attachment: fixed !important;
-  color: var(--ink-main) !important;
-  font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic", sans-serif !important;
-  font-size: 15px;
-  line-height: 1.9;
-  letter-spacing: 0.03em;
-}
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh !important;
+      background-color: var(--bg) !important;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(54, 214, 200, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 40%, rgba(54, 214, 200, 0.06) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 75%, rgba(240, 90, 104, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(54, 214, 200, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 214, 200, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(54, 214, 200, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 214, 200, 0.09) 1px, transparent 1px) !important;
+      background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        20px 20px,
+        20px 20px,
+        100px 100px,
+        100px 100px !important;
+      background-attachment: fixed !important;
+      color: var(--ink) !important;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif !important;
+      font-size: 15px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+    }
 
-/* 共通の前面配置 */
-.title,
-.text-center-mb,
-#bottom.text-center-box,
-.post-content,
-.card-filter.card,
-.bonsai-display,
-#tweets-scroll-box,
-.tweets-container,
-.tweet-card {
-  position: relative;
-  z-index: 1;
-}
+    body {
+      padding: 36px 16px 84px !important;
+    }
 
-/* タイトル：ミキサーのマスターセクション */
-.title {
-  max-width: var(--max-w);
-  margin: 0 auto 24px;
-  padding: 26px 24px 36px;
-  background: linear-gradient(180deg, #131d26 0%, #0c131a 100%) !important;
-  border: 1px solid var(--line-lit);
-  border-top: 3px solid var(--acc-cyan);
-  border-radius: 6px;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.75),
-    0 0 24px rgba(54, 214, 200, 0.06) inset;
-  text-align: center;
-  overflow: hidden;
-}
+    /* Ambient top scanline bar */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--acc), var(--acc-bright), var(--acc), transparent);
+      box-shadow: 0 0 12px var(--acc-glow);
+      z-index: 100;
+      pointer-events: none;
+    }
 
-/* 右上のLEDインジケータ */
-.title::before {
-  content: "SUB-LOW -6dB // CH-01 ACTIVE";
-  position: absolute;
-  top: 10px;
-  right: 14px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: var(--acc-cyan);
-  padding: 2px 8px;
-  background: var(--bg-slot);
-  border: 1px solid var(--line-lit);
-  border-radius: 3px;
-  box-shadow: 0 0 8px rgba(54, 214, 200, 0.25);
-}
+    .title,
+    .text-center-mb,
+    #bottom.text-center-box,
+    .post-content,
+    .card-filter.card,
+    .bonsai-display,
+    #tweets-scroll-box,
+    .tweets-container,
+    .tweet-card {
+      position: relative;
+      z-index: 1;
+    }
 
-/* 下部の周波数スペクトラム風バー */
-.title::after {
-  content: "";
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 10px;
-  height: 12px;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      var(--acc-cyan) 0px,
-      var(--acc-cyan) 4px,
-      transparent 4px,
-      transparent 8px
-    );
-  opacity: 0.65;
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  animation: eqPulse 2.4s ease-in-out infinite alternate;
-}
+    /* =========================================================
+       HEADER (.title) - Frequency Spectrum Bar + Subtitle
+       ========================================================= */
+    .title {
+      max-width: var(--max-w);
+      margin: 0 auto 22px;
+      padding: 30px 24px 44px;
+      text-align: center;
+      background: linear-gradient(180deg, #111d28 0%, #0a1219 100%) !important;
+      border: 1px solid var(--line-bright);
+      border-top: 3px solid var(--acc);
+      border-radius: 6px;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(54, 214, 200, 0.08) inset;
+      overflow: hidden;
+    }
 
-@keyframes eqPulse {
-  0% { opacity: 0.35; transform: scaleY(0.6); transform-origin: bottom; }
-  50% { opacity: 0.85; transform: scaleY(1); transform-origin: bottom; }
-  100% { opacity: 0.5; transform: scaleY(0.75); transform-origin: bottom; }
-}
+    /* Corner rack-mount screws/indicators */
+    .title::before {
+      content: "CH-01 // SUB -6.0dB";
+      display: block;
+      margin-bottom: 10px;
+      color: var(--acc);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-shadow: 0 0 8px var(--acc-glow);
+    }
 
-.title h2 {
-  margin: 10px 0 0;
-  color: var(--ink-main);
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-indent: 0.28em;
-  text-shadow:
-    0 0 12px var(--acc-cyan-glow),
-    0 0 28px rgba(54, 214, 200, 0.2);
-}
+    /* CSS-drawn animated frequency spectrum bar along the bottom */
+    .title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          var(--acc) 0 6px,
+          transparent 6px 10px
+        );
+      opacity: 0.85;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.9) 12%,
+        rgba(0,0,0,0.45) 20%,
+        rgba(0,0,0,1) 32%,
+        rgba(0,0,0,0.6) 44%,
+        rgba(0,0,0,0.95) 55%,
+        rgba(0,0,0,0.3) 68%,
+        rgba(0,0,0,0.85) 80%,
+        rgba(0,0,0,0.5) 92%,
+        rgba(0,0,0,0.35) 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.9) 12%,
+        rgba(0,0,0,0.45) 20%,
+        rgba(0,0,0,1) 32%,
+        rgba(0,0,0,0.6) 44%,
+        rgba(0,0,0,0.95) 55%,
+        rgba(0,0,0,0.3) 68%,
+        rgba(0,0,0,0.85) 80%,
+        rgba(0,0,0,0.5) 92%,
+        rgba(0,0,0,0.35) 100%
+      );
+      border-top: 1px solid rgba(54, 214, 200, 0.25);
+      animation: spectrumPulse 2.4s ease-in-out infinite alternate;
+    }
 
-/* ナビゲーション */
-.text-center-mb,
-#bottom.text-center-box {
-  max-width: var(--max-w);
-  margin: 16px auto 26px;
-  text-align: center;
-}
+    @keyframes spectrumPulse {
+      0% {
+        height: 16px;
+        opacity: 0.65;
+        filter: drop-shadow(0 0 4px rgba(54, 214, 200, 0.4));
+      }
+      50% {
+        height: 24px;
+        opacity: 0.95;
+        filter: drop-shadow(0 0 8px rgba(54, 214, 200, 0.7));
+      }
+      100% {
+        height: 18px;
+        opacity: 0.75;
+        filter: drop-shadow(0 0 5px rgba(54, 214, 200, 0.5));
+      }
+    }
 
-a {
-  color: var(--acc-cyan);
-  text-decoration: none;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
-}
+    .title h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      text-shadow:
+        0 0 14px rgba(54, 214, 200, 0.55),
+        0 0 32px rgba(54, 214, 200, 0.2);
+    }
 
-a:hover {
-  color: #8bf0e6;
-  text-shadow: 0 0 8px var(--acc-cyan-glow);
-}
+    /* =========================================================
+       NAVIGATION BAR (.text-center-mb)
+       ========================================================= */
+    .text-center-mb,
+    #bottom.text-center-box {
+      max-width: var(--max-w);
+      margin: 18px auto 26px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
 
-a.hitoiro-nav-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: 0 6px;
-  background: var(--bg-panel);
-  color: var(--ink-main);
-  border: 1px solid var(--line-lit);
-  border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-  transition: all 0.2s ease;
-}
+    a {
+      color: var(--acc);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
 
-a.hitoiro-nav-icon:hover {
-  border-color: var(--acc-cyan);
-  color: var(--acc-cyan);
-  box-shadow: 0 0 12px rgba(54, 214, 200, 0.3);
-}
+    a:hover {
+      color: var(--acc-bright);
+      text-shadow: 0 0 8px var(--acc-glow);
+    }
 
-/* 記事カード：チャンネルストリップ */
-.post-content {
-  max-width: var(--max-w);
-  margin: 0 auto 24px;
-  padding: 28px 30px 28px 38px;
-  background: linear-gradient(180deg, var(--bg-panel) 0%, #0a1016 100%) !important;
-  color: var(--ink-main) !important;
-  border: 1px solid var(--line-lit);
-  border-left: 4px solid var(--acc-cyan);
-  border-radius: 6px;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.65),
-    0 1px 0 rgba(255, 255, 255, 0.04) inset;
-  overflow: hidden;
-}
+    a.hitoiro-nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 40px;
+      padding: 0 12px;
+      background: linear-gradient(180deg, #13202c 0%, #0b131b 100%);
+      color: var(--ink);
+      border: 1px solid var(--line-bright);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    }
 
-/* 左側のdB目盛り風ライン */
-.post-content::before {
-  content: "";
-  position: absolute;
-  top: 14px;
-  bottom: 14px;
-  left: 10px;
-  width: 6px;
-  background-image: repeating-linear-gradient(
-    180deg,
-    var(--line-lit) 0px,
-    var(--line-lit) 2px,
-    transparent 2px,
-    transparent 10px
-  );
-  opacity: 0.7;
-}
+    a.hitoiro-nav-icon:hover {
+      border-color: var(--acc);
+      color: var(--acc-bright);
+      background: #132630;
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        0 0 12px var(--acc-dim);
+    }
 
-/* 右上の小さな緑LED */
-.post-content::after {
-  content: "";
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--acc-green);
-  box-shadow: 0 0 8px var(--acc-green);
-}
+    /* =========================================================
+       DIARY POST CARD (.post-content)
+       LED indicator + dB scale markings + .music-player
+       ========================================================= */
+    .post-content {
+      max-width: var(--max-w);
+      margin: 0 auto 26px;
+      padding: 28px 34px 28px 46px;
+      background: linear-gradient(160deg, var(--panel) 0%, #091017 100%) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--line-bright);
+      border-left: 3px solid var(--acc);
+      border-radius: 6px;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(54, 214, 200, 0.05) inset;
+      overflow: hidden;
+    }
 
-.post-number {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 2px 10px;
-  background: var(--bg-slot);
-  color: var(--acc-cyan);
-  border: 1px solid var(--line-lit);
-  border-radius: 3px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
+    /* Glowing cyan LED corner indicator */
+    .post-content::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--acc-bright);
+      box-shadow:
+        0 0 6px var(--acc-bright),
+        0 0 14px var(--acc),
+        0 0 0 2px #070e14;
+      animation: ledBlink 3.2s ease-in-out infinite;
+    }
 
-/* 曲名バー：波形・レベルメーター風 */
-.music-player {
-  position: relative;
-  margin: 14px 0 20px;
-  padding: 12px 16px 16px;
-  background: linear-gradient(90deg, #070b0f 0%, #0e1d26 100%);
-  color: var(--acc-cyan);
-  border: 1px solid var(--line-lit);
-  border-left: 3px solid var(--acc-cyan);
-  border-radius: 4px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 13px;
-  letter-spacing: 0.05em;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) inset;
-}
+    @keyframes ledBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
 
-.music-player::after {
-  content: "";
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 5px;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--acc-green) 0%,
-    var(--acc-green) 55%,
-    var(--acc-amber) 78%,
-    var(--acc-red) 100%
-  );
-  border-radius: 2px;
-  opacity: 0.85;
-  mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
-  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
-}
+    /* dB scale markings along the left edge */
+    .post-content::after {
+      content: "+6\A 0\A-6\A-12\A-24\A-48\A-∞";
+      white-space: pre;
+      position: absolute;
+      top: 24px;
+      left: 8px;
+      width: 28px;
+      padding-right: 4px;
+      border-right: 1px dashed rgba(54, 214, 200, 0.25);
+      color: rgba(127, 155, 168, 0.65);
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 2.35;
+      text-align: right;
+      pointer-events: none;
+    }
 
-/* つぶやき欄 */
-#tweets-scroll-box,
-.tweets-container {
-  max-width: var(--max-w);
-  margin: 0 auto 28px;
-  display: block !important;
-}
+    .post-number {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 3px 10px;
+      background: var(--panel-deep);
+      color: var(--acc);
+      border: 1px solid var(--acc);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      box-shadow: 0 0 10px var(--acc-dim);
+    }
 
-.tweet-card {
-  margin-bottom: 12px;
-  padding: 16px 20px 16px 24px;
-  background: var(--bg-panel) !important;
-  color: var(--ink-main) !important;
-  border: 1px solid var(--line-dark);
-  border-left: 3px solid var(--line-lit);
-  border-radius: 4px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
+    .post-content h3 {
+      margin: 4px 0 12px;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
 
-.tweet-card:hover {
-  border-left-color: var(--acc-cyan);
-  background: var(--bg-panel-alt) !important;
-}
+    .post-content p {
+      margin: 0 0 14px;
+      color: #d6e8ee;
+    }
 
-.tweet-card.hitoiro-alt {
-  background: var(--bg-panel-alt) !important;
-  border-left-color: var(--acc-cyan);
-}
+    .post-content p:last-child {
+      margin-bottom: 0;
+    }
 
-.hitoiro-new {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 6px;
-  background: var(--acc-cyan);
-  color: var(--bg-chassis) !important;
-  border-radius: 2px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
+    /* Music player bar (.music-player) with CSS waveform/level meter */
+    .music-player {
+      position: relative;
+      margin: 14px 0 20px;
+      padding: 12px 14px 22px;
+      background: linear-gradient(90deg, #060b10 0%, #0d1d26 100%);
+      color: var(--acc-bright);
+      border: 1px solid var(--line-bright);
+      border-left: 3px solid var(--acc);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) inset;
+    }
 
-.hitoiro-edit {
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 12px;
-  color: var(--ink-soft) !important;
-}
+    /* CSS-drawn level meter bar under the track title */
+    .music-player::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 6px;
+      border-radius: 2px;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 4px,
+          #060b10 4px 6px
+        ),
+        linear-gradient(
+          90deg,
+          var(--acc) 0%,
+          var(--acc) 62%,
+          var(--warn) 62%,
+          var(--warn) 82%,
+          var(--peak) 82%,
+          var(--peak) 100%
+        );
+      opacity: 0.9;
+      box-shadow: 0 0 8px rgba(54, 214, 200, 0.25);
+    }
 
-/* パスワード入力画面：ハードウェアロック */
-.card-filter.card {
-  max-width: 440px;
-  margin: 56px auto;
-  padding: 36px 28px 32px;
-  text-align: center;
-  background: linear-gradient(180deg, #121c24 0%, #090e14 100%) !important;
-  color: var(--ink-main) !important;
-  border: 1px solid var(--acc-cyan);
-  border-radius: 6px;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.8),
-    0 0 28px rgba(54, 214, 200, 0.14);
-}
+    /* =========================================================
+       TWEET / MICRO-BLOG SECTION
+       (#tweets-scroll-box / .tweets-container / .tweet-card)
+       ========================================================= */
+    #tweets-scroll-box,
+    .tweets-container {
+      max-width: var(--max-w);
+      margin: 0 auto 30px;
+      display: block !important;
+    }
 
-.hitoiro-lock-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 14px;
-  padding: 4px 14px;
-  border: 1px solid var(--acc-cyan);
-  border-radius: 3px;
-  background: var(--bg-slot);
-  color: var(--acc-cyan);
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  box-shadow: 0 0 10px rgba(54, 214, 200, 0.2);
-}
+    .tweets-container::before {
+      content: "SUB-CHANNEL LOG // REALTIME FEED";
+      display: block;
+      margin: 0 0 12px 2px;
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+    }
 
-.hitoiro-pass {
-  margin: 0 0 18px;
-  padding: 12px 14px;
-  border-left: 3px solid var(--acc-cyan);
-  background: var(--bg-slot);
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.75;
-  white-space: pre-line;
-  text-align: left;
-}
+    .tweet-card {
+      margin-bottom: 12px;
+      padding: 16px 20px;
+      background: var(--panel) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--line);
+      border-left: 3px solid rgba(54, 214, 200, 0.5);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
 
-.card-filter.card input[type="password"],
-.card-filter.card input[type="text"] {
-  width: 100%;
-  padding: 11px 14px;
-  margin-bottom: 14px;
-  background: #05080b;
-  color: var(--acc-cyan);
-  border: 1px solid var(--line-lit);
-  border-radius: 4px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  outline: none;
-}
+    .tweet-card:hover {
+      transform: translateX(3px);
+      border-color: var(--acc);
+    }
 
-.card-filter.card input[type="password"]:focus,
-.card-filter.card input[type="text"]:focus {
-  border-color: var(--acc-cyan);
-  box-shadow: 0 0 0 2px rgba(54, 214, 200, 0.2);
-}
+    .tweet-card.hitoiro-alt {
+      background: var(--panel-alt) !important;
+      border-color: #264152;
+      border-left: 3px solid var(--acc);
+    }
 
-/* ボタン */
-button,
-input[type="submit"] {
-  padding: 9px 24px;
-  background: #0f2930;
-  color: var(--acc-cyan);
-  border: 1px solid var(--acc-cyan);
-  border-radius: 4px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-  transition: all 0.2s ease;
-}
+    .hitoiro-new {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 7px;
+      background: var(--acc);
+      color: #050a0e !important;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 10px var(--acc-glow);
+    }
 
-button:hover,
-input[type="submit"]:hover {
-  background: var(--acc-cyan);
-  color: var(--bg-chassis);
-  box-shadow: 0 0 16px var(--acc-cyan-glow);
-}
+    .hitoiro-edit {
+      display: inline-block;
+      margin-right: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft) !important;
+    }
+
+    /* =========================================================
+       PASSWORD LOCK SCREEN (.card-filter.card)
+       Hardware Security Module Style
+       ========================================================= */
+    .card-filter.card {
+      max-width: 440px;
+      margin: 44px auto 0;
+      padding: 32px 28px 28px;
+      text-align: center;
+      background: linear-gradient(170deg, #0f1a24 0%, #070d12 100%) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--acc);
+      border-radius: 6px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(54, 214, 200, 0.14),
+        0 0 0 1px rgba(54, 214, 200, 0.1) inset;
+    }
+
+    .hitoiro-lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 4px 14px;
+      border: 1px solid var(--acc);
+      border-radius: 3px;
+      background: var(--panel-deep);
+      color: var(--acc);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      box-shadow: 0 0 10px var(--acc-dim);
+    }
+
+    .hitoiro-lock-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--peak);
+      box-shadow: 0 0 8px var(--peak);
+    }
+
+    .hitoiro-pass {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--acc);
+      background: var(--panel-deep);
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-line;
+      text-align: left;
+      font-family: var(--mono);
+    }
+
+    .card-filter.card input[type="password"],
+    .card-filter.card input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      background: #04080b;
+      color: var(--acc-bright);
+      border: 1px solid var(--line-bright);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-filter.card input[type="password"]:focus,
+    .card-filter.card input[type="text"]:focus {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-dim);
+    }
+
+    button,
+    input[type="submit"] {
+      padding: 10px 26px;
+      background: linear-gradient(180deg, #163a42 0%, #0d242a 100%);
+      color: var(--acc-bright);
+      border: 1px solid var(--acc);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--acc-dim);
+      transition: all 0.2s ease;
+    }
+
+    button:hover,
+    input[type="submit"]:hover {
+      background: var(--acc);
+      color: #050a0e;
+      box-shadow: 0 0 20px var(--acc-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 12px 64px !important;
+      }
+      .title h2 {
+        font-size: 24px;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+      }
+      .post-content {
+        padding: 22px 18px 22px 38px;
+      }
+    }
