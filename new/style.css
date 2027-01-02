@@ -1383,3 +1383,33 @@ form:has(input[name="unlock_pass"]) input[type="submit"] {
   box-shadow: none !important;
   opacity: .9;
 }
+
+/* 🔑ボタンが入室ボタン用の指定に負けないように強く当てる */
+form:has(input[name="unlock_pass"]) button.hitoiro-hint-btn,
+form:has(input[type="password"]) button.hitoiro-hint-btn,
+button.hitoiro-hint-btn {
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 2px auto 6px !important;
+  padding: 2px 4px !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-indent: 0 !important;
+  opacity: .55;
+}
+form:has(input[name="unlock_pass"]) button.hitoiro-hint-btn:hover,
+button.hitoiro-hint-btn:hover {
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  opacity: .9;
+}
