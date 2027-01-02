@@ -1328,3 +1328,38 @@ form:has(input[name="unlock_pass"]) input[type="submit"] {
   cursor: pointer;
   box-shadow: 0 0 18px rgba(54,214,200,.4) !important;
 }
+
+/* パスワードのヒント(🔑クリックで表示) */
+.hitoiro-hint-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 2px auto 8px !important;
+  padding: 0 !important;
+  background: var(--panel-deep) !important;
+  border: 1px solid var(--line-bright) !important;
+  border-radius: 50% !important;
+  font-size: 15px !important;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(54,214,200,.18) !important;
+}
+.hitoiro-hint-btn:hover {
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 18px rgba(54,214,200,.45) !important;
+}
+.hitoiro-hint {
+  display: none;
+  max-width: 420px;
+  margin: 0 auto 12px !important;
+  padding: 10px 14px !important;
+  background: rgba(54,214,200,.08) !important;
+  border: 1px dashed var(--line-bright) !important;
+  border-radius: 4px !important;
+  color: var(--ink-soft) !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  text-align: center !important;
+}
+.hitoiro-hint.open { display: block; }
