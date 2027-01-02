@@ -572,3 +572,107 @@
         padding: 22px 18px 22px 38px;
       }
     }
+
+/* =========================================================
+   実ページ用追加: 日記タイトルの要素が .title じゃない場合の受け皿
+   (JSが見つけたタイトル要素に .hitoiro-title を付けます)
+   ========================================================= */
+.hitoiro-title {
+  position: relative;
+  max-width: var(--max-w);
+  margin: 0 auto 22px !important;
+  padding: 30px 24px 44px !important;
+  text-align: center !important;
+  background: linear-gradient(180deg, #111d28 0%, #0a1219 100%) !important;
+  border: 1px solid var(--line-bright) !important;
+  border-top: 3px solid var(--acc) !important;
+  border-radius: 6px;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(54, 214, 200, 0.08) inset;
+  overflow: hidden;
+  color: var(--ink) !important;
+  font-family: var(--mono) !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-shadow:
+    0 0 14px rgba(54, 214, 200, 0.55),
+    0 0 32px rgba(54, 214, 200, 0.2);
+}
+.hitoiro-title::before {
+  content: "CH-01 // SUB -6.0dB";
+  display: block;
+  margin-bottom: 10px;
+  color: var(--acc);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0;
+  text-shadow: 0 0 8px var(--acc-glow);
+}
+.hitoiro-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background-image: repeating-linear-gradient(90deg, var(--acc) 0 6px, transparent 6px 10px);
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.9) 12%, rgba(0,0,0,.45) 20%, rgba(0,0,0,1) 32%, rgba(0,0,0,.6) 44%, rgba(0,0,0,.95) 55%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.85) 80%, rgba(0,0,0,.5) 92%, rgba(0,0,0,.35) 100%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.9) 12%, rgba(0,0,0,.45) 20%, rgba(0,0,0,1) 32%, rgba(0,0,0,.6) 44%, rgba(0,0,0,.95) 55%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.85) 80%, rgba(0,0,0,.5) 92%, rgba(0,0,0,.35) 100%);
+  border-top: 1px solid rgba(54, 214, 200, 0.25);
+  animation: spectrumPulse 2.4s ease-in-out infinite alternate;
+}
+.hitoiro-title a,
+.hitoiro-title h1,
+.hitoiro-title h2 {
+  color: var(--ink) !important;
+  font: inherit !important;
+  letter-spacing: inherit;
+  text-decoration: none !important;
+  background: none !important;
+}
+/* [設定] みたいな短いボタンが縦に折れないように */
+a.hitoiro-nav-icon {
+  white-space: nowrap;
+  width: auto !important;
+}
+@media (max-width: 520px) {
+  .hitoiro-title { font-size: 24px !important; letter-spacing: 0.24em; text-indent: 0.24em; }
+}
+
+/* [設定] リンクだけはボタン化・タイトル文字の継承から外す */
+a.hitoiro-plain {
+  display: inline !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--ink-soft) !important;
+  font-family: var(--mono) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+}
+a.hitoiro-plain:hover {
+  color: var(--acc-bright) !important;
+  background: none !important;
+  transform: none !important;
+}
+/* [設定] の親箱が細くて文字が折れる場合も、箱ごと広げる */
+.hitoiro-plain-wrap {
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
