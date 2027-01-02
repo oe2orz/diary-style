@@ -1220,3 +1220,15 @@ form:has(input[type="password"]) label {
   color: var(--acc) !important;
   margin-top: 14px !important;
 }
+
+/* パスワード画面の文字をがっつり小さく(届く範囲全部) */
+body:has(input[type="password"]) *:not(input):not(button) {
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+body:has(input[type="password"]) label {
+  font-size: 10px !important;
+}
+input[type="password"] {
+  font-size: 13px !important;
+}
