@@ -999,7 +999,7 @@ body.hitoiro-noise-on::after { opacity: 1; }
 
 /* 背景に大きな HITOIRO の透かしと周波数バーを置く */
 html::before {
-  content: "HITOIRO";
+  content: "ZANKYO";
   position: fixed;
   top: 50%;
   right: -0.32em;
@@ -1032,4 +1032,18 @@ body > * { position: relative; z-index: 1; }
 @media (max-width: 640px) {
   html::before { font-size: 110px; right: -0.55em; opacity: .8; }
   html::after { height: 84px; }
+}
+
+/* 記事カードがゆっくり左右に揺れる(速さ・開始はJSがランダムにずらす) */
+.post-content {
+  animation: cardSway 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes cardSway {
+  from { transform: translateX(-4px) rotate(-0.18deg); }
+  to { transform: translateX(4px) rotate(0.18deg); }
+}
+.post-content.hitoiro-glitch { animation: hitoiroGlitch .28s steps(2, end) both !important; }
+@media (prefers-reduced-motion: reduce) {
+  .post-content { animation: none !important; }
 }
