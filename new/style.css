@@ -676,3 +676,40 @@ a.hitoiro-plain:hover {
   overflow: visible !important;
   white-space: nowrap !important;
 }
+
+/* タイトルパネルは必ず一行まるごと使う。設定リンクはその下の行に置く */
+.hitoiro-title {
+  display: block !important;
+  clear: both !important;
+  float: none !important;
+}
+.hitoiro-settings-row {
+  display: block !important;
+  clear: both !important;
+  float: none !important;
+  max-width: var(--max-w);
+  margin: 6px auto 0 !important;
+  text-align: right !important;
+}
+
+/* パスワード入力前など、タイトル箱の中の通常文まで巨大化しないように戻す */
+.hitoiro-title p,
+.hitoiro-title div,
+.hitoiro-title span,
+.hitoiro-title form,
+.hitoiro-title label,
+.hitoiro-title button,
+.hitoiro-title input,
+.hitoiro-title textarea,
+.hitoiro-title select {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+  line-height: 1.7 !important;
+}
+.hitoiro-title input[type="password"],
+.hitoiro-title input[type="text"] {
+  font-size: 13px !important;
+}
