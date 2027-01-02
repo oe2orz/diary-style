@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Glitch&display=swap");
 /* =========================================================
        HITOIRO - DESIGN #4: ANALOG MIXER / FREQUENCY METER
        Pure CSS Only (No external images, no SVG, no JS)
@@ -1105,4 +1106,15 @@ html::after {
 @media (prefers-reduced-motion: reduce) {
   .title h2, .hitoiro-title h2,
   .title h2 p, .hitoiro-title h2 p { animation: none !important; }
+}
+
+/* タイトルフォント: 壊れた信号 (Rubik Glitch) */
+.title h1, .title h2,
+.hitoiro-title h1, .hitoiro-title h2,
+.title h1 p, .title h2 p,
+.hitoiro-title h1 p, .hitoiro-title h2 p {
+  font-family: "Rubik Glitch", var(--mono) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em !important;
+  text-indent: 0.08em !important;
 }
