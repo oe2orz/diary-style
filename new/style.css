@@ -874,3 +874,43 @@ mark,
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+/* ダークモード側の指定にも勝てるように、マーカーを強めに当てる */
+body.board-black mark,
+.board-black mark,
+body.board-black .marker,
+.board-black .marker,
+html[data-theme="dark"] mark,
+body.dark mark,
+.dark mark {
+  background: linear-gradient(transparent 62%, rgba(54, 214, 200, 0.38) 62%, rgba(54, 214, 200, 0.38) 92%, transparent 92%) !important;
+  color: var(--acc-bright) !important;
+  text-shadow: 0 0 8px rgba(54, 214, 200, 0.45) !important;
+}
+
+/* つぶやきの枠を広げる(小さいスクロール枠で切れないように) */
+#tweets-scroll-box,
+.tweets-container {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#tweets-scroll-box iframe,
+.tweets-container iframe,
+iframe[src*="tweet"] {
+  width: 100% !important;
+  height: 560px !important;
+  min-height: 420px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+  background: var(--panel) !important;
+}
+@media (max-width: 520px) {
+  #tweets-scroll-box iframe,
+  .tweets-container iframe,
+  iframe[src*="tweet"] {
+    height: 480px !important;
+    min-height: 360px !important;
+  }
+}
