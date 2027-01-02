@@ -861,3 +861,16 @@ a.hitoiro-plain:hover {
   font-weight: 800 !important;
   letter-spacing: 0.34em !important;
 }
+
+/* マーカー(蛍光ペン)をミキサーのLED風に: 黄色ベタ塗りをやめて、シアンの薄い光＋下線に */
+mark,
+.marker,
+.highlight {
+  background: linear-gradient(transparent 62%, rgba(54, 214, 200, 0.38) 62%, rgba(54, 214, 200, 0.38) 92%, transparent 92%) !important;
+  color: var(--acc-bright) !important;
+  padding: 0 0.12em !important;
+  border-radius: 2px;
+  text-shadow: 0 0 8px rgba(54, 214, 200, 0.45);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
