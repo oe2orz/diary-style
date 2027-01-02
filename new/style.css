@@ -1195,3 +1195,28 @@ form:has(input[type="password"]) button:hover,
 form:has(input[type="password"]) input[type="submit"]:hover {
   background: var(--acc-bright) !important;
 }
+
+/* パスワード画面の文字を小さめにそろえる */
+form:has(input[type="password"]),
+form:has(input[type="password"]) p,
+form:has(input[type="password"]) div,
+form:has(input[type="password"]) span,
+form:has(input[type="password"]) td,
+form:has(input[type="password"]) th {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: .04em !important;
+  text-indent: 0 !important;
+  line-height: 1.7 !important;
+  color: var(--ink-soft) !important;
+  text-shadow: none !important;
+}
+form:has(input[type="password"]) label {
+  display: block;
+  font-family: var(--mono) !important;
+  font-size: 11px !important;
+  letter-spacing: .22em !important;
+  text-indent: .22em !important;
+  color: var(--acc) !important;
+  margin-top: 14px !important;
+}
