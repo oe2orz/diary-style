@@ -1,157 +1,651 @@
 /* =========================================================
-   HITOIRO // CYPHER FLYER
-   クリーム色の紙・黒い太枠・硬い影・赤いスタンプ
-   実DOM: .title > h2 > p / p.title_text / .post-content /
-          .tweet-card / .card-filter.card
-   ========================================================= */
-:root {
-  --ink: #141517;
-  --paper: #f2efe9;
-  --card: #ffffff;
-  --red: #c82828;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --max-w: 720px;
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0 !important;
-  padding: 0 !important;
-  min-height: 100vh !important;
-  background: #141517 !important;
-  color: var(--ink) !important;
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif !important;
-  font-size: 15px;
-  line-height: 1.8;
-}
-body { padding: 28px 16px 72px !important; }
-a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-a:hover { color: var(--red); }
+       HITOIRO - DESIGN #4: ANALOG MIXER / FREQUENCY METER
+       Pure CSS Only (No external images, no SVG, no JS)
+       ========================================================= */
+    :root {
+      --bg: #070b0f;
+      --panel: #0c141c;
+      --panel-alt: #0f1b26;
+      --panel-deep: #060a0e;
+      --ink: #e2f1f5;
+      --ink-soft: #7f9ba8;
+      --acc: #36d6c8;
+      --acc-bright: #7af7eb;
+      --acc-dim: rgba(54, 214, 200, 0.18);
+      --acc-glow: rgba(54, 214, 200, 0.45);
+      --warn: #e8b04b;
+      --peak: #f05a68;
+      --line: #1e3340;
+      --line-bright: #2e5266;
+      --max-w: 720px;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
 
-/* ---------- タイトル(黒いヘッダー帯) ---------- */
-.title,
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    html,
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh !important;
+      background-color: var(--bg) !important;
+      background-image:
+        radial-gradient(ellipse at 50% -10%, rgba(54, 214, 200, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 40%, rgba(54, 214, 200, 0.06) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 75%, rgba(240, 90, 104, 0.06) 0%, transparent 45%),
+        linear-gradient(rgba(54, 214, 200, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 214, 200, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(54, 214, 200, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(54, 214, 200, 0.09) 1px, transparent 1px) !important;
+      background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        20px 20px,
+        20px 20px,
+        100px 100px,
+        100px 100px !important;
+      background-attachment: fixed !important;
+      color: var(--ink) !important;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif !important;
+      font-size: 15px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+    }
+
+    body {
+      padding: 36px 16px 84px !important;
+    }
+
+    /* Ambient top scanline bar */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--acc), var(--acc-bright), var(--acc), transparent);
+      box-shadow: 0 0 12px var(--acc-glow);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .title,
+    .text-center-mb,
+    #bottom.text-center-box,
+    .post-content,
+    .card-filter.card,
+    .bonsai-display,
+    #tweets-scroll-box,
+    .tweets-container,
+    .tweet-card {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       HEADER (.title) - Frequency Spectrum Bar + Subtitle
+       ========================================================= */
+    .title {
+      max-width: var(--max-w);
+      margin: 0 auto 22px;
+      padding: 30px 24px 44px;
+      text-align: center;
+      background: linear-gradient(180deg, #111d28 0%, #0a1219 100%) !important;
+      border: 1px solid var(--line-bright);
+      border-top: 3px solid var(--acc);
+      border-radius: 6px;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(54, 214, 200, 0.08) inset;
+      overflow: hidden;
+    }
+
+    /* Corner rack-mount screws/indicators */
+    .title::before {
+      content: "CH-01 // SUB -6.0dB";
+      display: block;
+      margin-bottom: 10px;
+      color: var(--acc);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-shadow: 0 0 8px var(--acc-glow);
+    }
+
+    /* CSS-drawn animated frequency spectrum bar along the bottom */
+    .title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 22px;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          var(--acc) 0 6px,
+          transparent 6px 10px
+        );
+      opacity: 0.85;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.9) 12%,
+        rgba(0,0,0,0.45) 20%,
+        rgba(0,0,0,1) 32%,
+        rgba(0,0,0,0.6) 44%,
+        rgba(0,0,0,0.95) 55%,
+        rgba(0,0,0,0.3) 68%,
+        rgba(0,0,0,0.85) 80%,
+        rgba(0,0,0,0.5) 92%,
+        rgba(0,0,0,0.35) 100%
+      );
+      mask-image: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.35) 0%,
+        rgba(0,0,0,0.9) 12%,
+        rgba(0,0,0,0.45) 20%,
+        rgba(0,0,0,1) 32%,
+        rgba(0,0,0,0.6) 44%,
+        rgba(0,0,0,0.95) 55%,
+        rgba(0,0,0,0.3) 68%,
+        rgba(0,0,0,0.85) 80%,
+        rgba(0,0,0,0.5) 92%,
+        rgba(0,0,0,0.35) 100%
+      );
+      border-top: 1px solid rgba(54, 214, 200, 0.25);
+      animation: spectrumPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes spectrumPulse {
+      0% {
+        height: 16px;
+        opacity: 0.65;
+        filter: drop-shadow(0 0 4px rgba(54, 214, 200, 0.4));
+      }
+      50% {
+        height: 24px;
+        opacity: 0.95;
+        filter: drop-shadow(0 0 8px rgba(54, 214, 200, 0.7));
+      }
+      100% {
+        height: 18px;
+        opacity: 0.75;
+        filter: drop-shadow(0 0 5px rgba(54, 214, 200, 0.5));
+      }
+    }
+
+    .title h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      text-shadow:
+        0 0 14px rgba(54, 214, 200, 0.55),
+        0 0 32px rgba(54, 214, 200, 0.2);
+    }
+
+    /* =========================================================
+       NAVIGATION BAR (.text-center-mb)
+       ========================================================= */
+    .text-center-mb,
+    #bottom.text-center-box {
+      max-width: var(--max-w);
+      margin: 18px auto 26px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    a {
+      color: var(--acc);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--acc-bright);
+      text-shadow: 0 0 8px var(--acc-glow);
+    }
+
+    a.hitoiro-nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 40px;
+      padding: 0 12px;
+      background: linear-gradient(180deg, #13202c 0%, #0b131b 100%);
+      color: var(--ink);
+      border: 1px solid var(--line-bright);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    }
+
+    a.hitoiro-nav-icon:hover {
+      border-color: var(--acc);
+      color: var(--acc-bright);
+      background: #132630;
+      transform: translateY(-1px);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.6),
+        0 0 12px var(--acc-dim);
+    }
+
+    /* =========================================================
+       DIARY POST CARD (.post-content)
+       LED indicator + dB scale markings + .music-player
+       ========================================================= */
+    .post-content {
+      max-width: var(--max-w);
+      margin: 0 auto 26px;
+      padding: 28px 34px 28px 46px;
+      background: linear-gradient(160deg, var(--panel) 0%, #091017 100%) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--line-bright);
+      border-left: 3px solid var(--acc);
+      border-radius: 6px;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(54, 214, 200, 0.05) inset;
+      overflow: hidden;
+    }
+
+    /* Glowing cyan LED corner indicator */
+    .post-content::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--acc-bright);
+      box-shadow:
+        0 0 6px var(--acc-bright),
+        0 0 14px var(--acc),
+        0 0 0 2px #070e14;
+      animation: ledBlink 3.2s ease-in-out infinite;
+    }
+
+    @keyframes ledBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    /* dB scale markings along the left edge */
+    .post-content::after {
+      content: "+6\A 0\A-6\A-12\A-24\A-48\A-∞";
+      white-space: pre;
+      position: absolute;
+      top: 24px;
+      left: 8px;
+      width: 28px;
+      padding-right: 4px;
+      border-right: 1px dashed rgba(54, 214, 200, 0.25);
+      color: rgba(127, 155, 168, 0.65);
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 2.35;
+      text-align: right;
+      pointer-events: none;
+    }
+
+    .post-number {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 3px 10px;
+      background: var(--panel-deep);
+      color: var(--acc);
+      border: 1px solid var(--acc);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      box-shadow: 0 0 10px var(--acc-dim);
+    }
+
+    .post-content h3 {
+      margin: 4px 0 12px;
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .post-content p {
+      margin: 0 0 14px;
+      color: #d6e8ee;
+    }
+
+    .post-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Music player bar (.music-player) with CSS waveform/level meter */
+    .music-player {
+      position: relative;
+      margin: 14px 0 20px;
+      padding: 12px 14px 22px;
+      background: linear-gradient(90deg, #060b10 0%, #0d1d26 100%);
+      color: var(--acc-bright);
+      border: 1px solid var(--line-bright);
+      border-left: 3px solid var(--acc);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) inset;
+    }
+
+    /* CSS-drawn level meter bar under the track title */
+    .music-player::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 8px;
+      height: 6px;
+      border-radius: 2px;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0 4px,
+          #060b10 4px 6px
+        ),
+        linear-gradient(
+          90deg,
+          var(--acc) 0%,
+          var(--acc) 62%,
+          var(--warn) 62%,
+          var(--warn) 82%,
+          var(--peak) 82%,
+          var(--peak) 100%
+        );
+      opacity: 0.9;
+      box-shadow: 0 0 8px rgba(54, 214, 200, 0.25);
+    }
+
+    /* =========================================================
+       TWEET / MICRO-BLOG SECTION
+       (#tweets-scroll-box / .tweets-container / .tweet-card)
+       ========================================================= */
+    #tweets-scroll-box,
+    .tweets-container {
+      max-width: var(--max-w);
+      margin: 0 auto 30px;
+      display: block !important;
+    }
+
+    .tweets-container::before {
+      content: "SUB-CHANNEL LOG // REALTIME FEED";
+      display: block;
+      margin: 0 0 12px 2px;
+      color: var(--ink-soft);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+    }
+
+    .tweet-card {
+      margin-bottom: 12px;
+      padding: 16px 20px;
+      background: var(--panel) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--line);
+      border-left: 3px solid rgba(54, 214, 200, 0.5);
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tweet-card:hover {
+      transform: translateX(3px);
+      border-color: var(--acc);
+    }
+
+    .tweet-card.hitoiro-alt {
+      background: var(--panel-alt) !important;
+      border-color: #264152;
+      border-left: 3px solid var(--acc);
+    }
+
+    .hitoiro-new {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 7px;
+      background: var(--acc);
+      color: #050a0e !important;
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 10px var(--acc-glow);
+    }
+
+    .hitoiro-edit {
+      display: inline-block;
+      margin-right: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-soft) !important;
+    }
+
+    /* =========================================================
+       PASSWORD LOCK SCREEN (.card-filter.card)
+       Hardware Security Module Style
+       ========================================================= */
+    .card-filter.card {
+      max-width: 440px;
+      margin: 44px auto 0;
+      padding: 32px 28px 28px;
+      text-align: center;
+      background: linear-gradient(170deg, #0f1a24 0%, #070d12 100%) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--acc);
+      border-radius: 6px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(54, 214, 200, 0.14),
+        0 0 0 1px rgba(54, 214, 200, 0.1) inset;
+    }
+
+    .hitoiro-lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 4px 14px;
+      border: 1px solid var(--acc);
+      border-radius: 3px;
+      background: var(--panel-deep);
+      color: var(--acc);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      box-shadow: 0 0 10px var(--acc-dim);
+    }
+
+    .hitoiro-lock-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--peak);
+      box-shadow: 0 0 8px var(--peak);
+    }
+
+    .hitoiro-pass {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--acc);
+      background: var(--panel-deep);
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.7;
+      white-space: pre-line;
+      text-align: left;
+      font-family: var(--mono);
+    }
+
+    .card-filter.card input[type="password"],
+    .card-filter.card input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      background: #04080b;
+      color: var(--acc-bright);
+      border: 1px solid var(--line-bright);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-filter.card input[type="password"]:focus,
+    .card-filter.card input[type="text"]:focus {
+      border-color: var(--acc);
+      box-shadow: 0 0 0 3px var(--acc-dim);
+    }
+
+    button,
+    input[type="submit"] {
+      padding: 10px 26px;
+      background: linear-gradient(180deg, #163a42 0%, #0d242a 100%);
+      color: var(--acc-bright);
+      border: 1px solid var(--acc);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--acc-dim);
+      transition: all 0.2s ease;
+    }
+
+    button:hover,
+    input[type="submit"]:hover {
+      background: var(--acc);
+      color: #050a0e;
+      box-shadow: 0 0 20px var(--acc-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 12px 64px !important;
+      }
+      .title h2 {
+        font-size: 24px;
+        letter-spacing: 0.24em;
+        text-indent: 0.24em;
+      }
+      .post-content {
+        padding: 22px 18px 22px 38px;
+      }
+    }
+
+/* =========================================================
+   実ページ用追加: 日記タイトルの要素が .title じゃない場合の受け皿
+   (JSが見つけたタイトル要素に .hitoiro-title を付けます)
+   ========================================================= */
 .hitoiro-title {
   position: relative;
-  display: block !important;
-  clear: both !important;
-  float: none !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-width: var(--max-w);
-  margin: 0 auto 18px !important;
-  padding: 18px 20px 16px !important;
-  background: var(--ink) !important;
-  color: var(--paper) !important;
-  border: 3px solid var(--ink) !important;
-  border-radius: 0 !important;
-  box-shadow: 6px 6px 0 rgba(0,0,0,.45) !important;
-  text-align: center !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.02em !important;
-  text-indent: 0 !important;
-  text-shadow: none !important;
-  overflow: hidden;
-}
-.title > *,
-.hitoiro-title > * { margin-top: 0 !important; margin-bottom: 0 !important; }
-.title h1, .title h2,
-.hitoiro-title h1, .hitoiro-title h2 {
-  margin: 0 !important;
-  color: var(--paper) !important;
-  font-family: var(--mono) !important;
-  font-size: 26px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.14em !important;
-  text-indent: 0.14em !important;
-  line-height: 1.3 !important;
-  text-shadow: none !important;
-}
-.title h1 p, .title h2 p,
-.hitoiro-title h1 p, .hitoiro-title h2 p {
-  margin: 0 !important;
-  font-size: 26px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.14em !important;
-  text-indent: 0.14em !important;
-  line-height: 1.3 !important;
-}
-.title hr, .hitoiro-title hr {
-  margin: 12px auto !important;
-  border: 0 !important;
-  border-top: 2px solid var(--paper) !important;
-  opacity: .35;
-}
-/* 注意書きは通常文の大きさで */
-.title .title_text,
-.hitoiro-title .title_text {
-  margin: 10px 0 0 !important;
-  color: #d8d3c8 !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.02em !important;
-  text-indent: 0 !important;
-  line-height: 1.65 !important;
-  text-shadow: none !important;
-}
-.title a, .hitoiro-title a {
-  display: inline !important;
-  min-width: 0 !important;
-  height: auto !important;
-  padding: 0 !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  color: var(--paper) !important;
-  font-size: 13px !important;
-  letter-spacing: 0.02em !important;
-}
-.title h2 a, .hitoiro-title h2 a {
-  font-size: 26px !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.14em !important;
-}
-
-/* ---------- ナビ(紙のボタン) ---------- */
-.text-center-mb, #bottom.text-center-box {
   max-width: var(--max-w);
   margin: 0 auto 22px !important;
-  text-align: center;
-}
-a.hitoiro-nav-icon {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  height: 38px;
-  padding: 0 12px !important;
-  margin: 0 3px 6px;
-  background: var(--paper) !important;
+  padding: 30px 24px 44px !important;
+  text-align: center !important;
+  background: linear-gradient(180deg, #111d28 0%, #0a1219 100%) !important;
+  border: 1px solid var(--line-bright) !important;
+  border-top: 3px solid var(--acc) !important;
+  border-radius: 6px;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(54, 214, 200, 0.08) inset;
+  overflow: hidden;
   color: var(--ink) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 0 !important;
-  box-shadow: 3px 3px 0 var(--ink) !important;
   font-family: var(--mono) !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-shadow:
+    0 0 14px rgba(54, 214, 200, 0.55),
+    0 0 32px rgba(54, 214, 200, 0.2);
+}
+.hitoiro-title::before {
+  content: "CH-01 // SUB -6.0dB";
+  display: block;
+  margin-bottom: 10px;
+  color: var(--acc);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0;
+  text-shadow: 0 0 8px var(--acc-glow);
+}
+.hitoiro-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background-image: repeating-linear-gradient(90deg, var(--acc) 0 6px, transparent 6px 10px);
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.9) 12%, rgba(0,0,0,.45) 20%, rgba(0,0,0,1) 32%, rgba(0,0,0,.6) 44%, rgba(0,0,0,.95) 55%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.85) 80%, rgba(0,0,0,.5) 92%, rgba(0,0,0,.35) 100%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.9) 12%, rgba(0,0,0,.45) 20%, rgba(0,0,0,1) 32%, rgba(0,0,0,.6) 44%, rgba(0,0,0,.95) 55%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.85) 80%, rgba(0,0,0,.5) 92%, rgba(0,0,0,.35) 100%);
+  border-top: 1px solid rgba(54, 214, 200, 0.25);
+  animation: spectrumPulse 2.4s ease-in-out infinite alternate;
+}
+.hitoiro-title a,
+.hitoiro-title h1,
+.hitoiro-title h2 {
+  color: var(--ink) !important;
+  font: inherit !important;
+  letter-spacing: inherit;
   text-decoration: none !important;
+  background: none !important;
+}
+/* [設定] みたいな短いボタンが縦に折れないように */
+a.hitoiro-nav-icon {
   white-space: nowrap;
   width: auto !important;
 }
-a.hitoiro-nav-icon:hover {
-  background: var(--ink) !important;
-  color: var(--paper) !important;
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 var(--ink) !important;
+@media (max-width: 520px) {
+  .hitoiro-title { font-size: 24px !important; letter-spacing: 0.24em; text-indent: 0.24em; }
 }
-/* [設定] は素のリンクで、タイトルの下の行に右寄せ */
-.hitoiro-settings-row {
-  display: block !important;
-  clear: both !important;
-  max-width: var(--max-w);
-  margin: 0 auto 10px !important;
-  text-align: right !important;
-}
+
+/* [設定] リンクだけはボタン化・タイトル文字の継承から外す */
 a.hitoiro-plain {
   display: inline !important;
   min-width: 0 !important;
@@ -160,15 +654,21 @@ a.hitoiro-plain {
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
-  color: #d8d3c8 !important;
+  color: var(--ink-soft) !important;
   font-family: var(--mono) !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   letter-spacing: 0.06em !important;
   text-indent: 0 !important;
+  text-shadow: none !important;
   white-space: nowrap !important;
 }
-a.hitoiro-plain:hover { color: #fff !important; background: none !important; }
+a.hitoiro-plain:hover {
+  color: var(--acc-bright) !important;
+  background: none !important;
+  transform: none !important;
+}
+/* [設定] の親箱が細くて文字が折れる場合も、箱ごと広げる */
 .hitoiro-plain-wrap {
   width: auto !important;
   min-width: max-content !important;
@@ -177,183 +677,239 @@ a.hitoiro-plain:hover { color: #fff !important; background: none !important; }
   white-space: nowrap !important;
 }
 
-/* ---------- 記事カード(白い紙＋赤スタンプ) ---------- */
-.post-content {
-  position: relative;
-  max-width: var(--max-w);
-  margin: 0 auto 22px !important;
-  padding: 20px 22px 34px !important;
-  background: var(--card) !important;
-  color: var(--ink) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 0 !important;
-  box-shadow: 5px 5px 0 var(--ink) !important;
-  overflow: hidden;
-}
-.post-content::after {
-  content: "LIVE / REC";
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  padding: 3px 8px;
-  color: var(--red);
-  border: 2px solid var(--red);
-  background: rgba(255,255,255,.92);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  transform: rotate(-8deg);
-  pointer-events: none;
-}
-.post-number {
-  display: inline-block;
-  margin-bottom: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink) !important;
-  background: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-}
-.post-content h3 { margin: 4px 0 10px; font-size: 18px; letter-spacing: .02em; }
-.post-content p { margin: 0 0 12px; color: var(--ink) !important; }
-.post-content a { color: var(--ink) !important; }
-
-/* マーカーは赤い下線＋薄い赤 */
-mark, .marker, .highlight,
-body.board-black mark, .board-black mark,
-html[data-theme="dark"] mark, body.dark mark, .dark mark {
-  background: linear-gradient(transparent 60%, rgba(200,40,40,.28) 60%, rgba(200,40,40,.28) 94%, transparent 94%) !important;
-  color: var(--ink) !important;
-  padding: 0 .1em !important;
-  text-shadow: none !important;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-/* ---------- つぶやき ---------- */
-#tweets-scroll-box, .tweets-container {
-  max-width: var(--max-w);
-  margin: 0 auto 24px !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+/* タイトルパネルは必ず一行まるごと使う。設定リンクはその下の行に置く */
+.hitoiro-title {
   display: block !important;
+  clear: both !important;
+  float: none !important;
 }
-#tweets-scroll-box iframe, .tweets-container iframe, iframe[src*="tweet"] {
-  width: 100% !important;
-  height: 560px !important;
-  min-height: 420px !important;
-  border: 2px solid var(--ink) !important;
-  background: var(--paper) !important;
-}
-.tweet-card {
-  margin-bottom: 12px !important;
-  padding: 14px 16px !important;
-  background: var(--card) !important;
-  color: var(--ink) !important;
-  border: 2px solid var(--ink) !important;
-  border-radius: 0 !important;
-  box-shadow: 4px 4px 0 var(--ink) !important;
-  font-size: 14px;
-  line-height: 1.65;
-}
-.tweet-card.hitoiro-alt { background: var(--paper) !important; }
-.tweet-card a { color: var(--ink) !important; }
-.hitoiro-edit { font-family: var(--mono); font-size: 11px; color: #555 !important; margin-right: 8px; }
-.hitoiro-new {
-  display: inline-block;
-  margin-left: 8px;
-  padding: 1px 7px;
-  background: var(--red) !important;
-  color: #fff !important;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .08em;
+.hitoiro-settings-row {
+  display: block !important;
+  clear: both !important;
+  float: none !important;
+  max-width: var(--max-w);
+  margin: 6px auto 0 !important;
+  text-align: right !important;
 }
 
-/* ---------- パスワード画面(黒いバー) ---------- */
-.card-filter.card {
-  max-width: 480px;
-  margin: 36px auto 0 !important;
-  padding: 22px 22px 20px !important;
-  text-align: center;
-  background: var(--ink) !important;
-  color: var(--paper) !important;
-  border: 3px solid var(--ink) !important;
-  border-radius: 0 !important;
-  box-shadow: 6px 6px 0 rgba(0,0,0,.45) !important;
+/* パスワード入力前など、タイトル箱の中の通常文まで巨大化しないように戻す */
+.hitoiro-title p,
+.hitoiro-title div,
+.hitoiro-title span,
+.hitoiro-title form,
+.hitoiro-title label,
+.hitoiro-title button,
+.hitoiro-title input,
+.hitoiro-title textarea,
+.hitoiro-title select {
   font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
   line-height: 1.7 !important;
 }
-.card-filter.card p,
-.card-filter.card div,
-.card-filter.card span,
-.card-filter.card label {
+.hitoiro-title input[type="password"],
+.hitoiro-title input[type="text"] {
+  font-size: 13px !important;
+}
+
+/* =========================================================
+   実DOM確定: .title の中に h2(日記名) と p.title_text(注意書き) が同居している。
+   大きくするのは h2 だけで、注意書きは通常文の大きさに戻す。
+   ========================================================= */
+.hitoiro-title {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+}
+.hitoiro-title h1,
+.hitoiro-title h2,
+.title h1,
+.title h2 {
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--mono) !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em !important;
+  text-indent: 0.34em !important;
+  line-height: 1.4 !important;
+  text-shadow:
+    0 0 14px rgba(54, 214, 200, 0.55),
+    0 0 32px rgba(54, 214, 200, 0.2) !important;
+}
+.hitoiro-title h1 p,
+.hitoiro-title h2 p,
+.title h1 p,
+.title h2 p {
+  margin: 0 !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
+.title .title_text,
+.hitoiro-title .title_text {
+  margin: 14px 0 0 !important;
+  color: var(--ink-soft) !important;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif !important;
   font-size: 13px !important;
   font-weight: 400 !important;
   letter-spacing: 0.02em !important;
   text-indent: 0 !important;
   line-height: 1.7 !important;
-  color: var(--paper) !important;
+  text-shadow: none !important;
 }
-.hitoiro-lock-badge {
-  display: inline-block;
-  margin-bottom: 12px;
-  font-family: var(--mono) !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.14em !important;
-  color: var(--paper) !important;
-  background: none !important;
-  border: 0 !important;
-}
-.card-filter.card input[type="password"],
-.card-filter.card input[type="text"] {
-  width: 100%;
-  padding: 11px 14px;
-  margin: 8px 0 12px;
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border: 2px solid var(--paper) !important;
-  border-radius: 0 !important;
-  font-family: var(--mono);
-  font-size: 14px !important;
-  letter-spacing: 0.12em;
-  outline: none;
-}
-button, input[type="submit"] {
-  padding: 9px 24px;
-  background: var(--paper) !important;
-  color: var(--ink) !important;
-  border: 2px solid var(--paper) !important;
-  border-radius: 0 !important;
-  box-shadow: 3px 3px 0 var(--red) !important;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  cursor: pointer;
-}
-button:hover, input[type="submit"]:hover {
-  background: var(--red) !important;
-  color: #fff !important;
-  border-color: var(--red) !important;
+@media (max-width: 520px) {
+  .hitoiro-title h1,
+  .hitoiro-title h2,
+  .title h1,
+  .title h2 {
+    font-size: 24px !important;
+    letter-spacing: 0.24em !important;
+    text-indent: 0.24em !important;
+  }
 }
 
-/* ---------- スマホ ---------- */
+/* h2 の中の p(日記名そのもの)は通常文リセットの対象外にして大きく保つ */
+.hitoiro-title h1 p,
+.hitoiro-title h2 p,
+.title h1 p,
+.title h2 p {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em !important;
+  text-indent: 0.34em !important;
+  line-height: 1.4 !important;
+}
 @media (max-width: 520px) {
-  body { padding: 18px 10px 56px !important; }
-  .title h2, .hitoiro-title h2,
-  .title h2 p, .hitoiro-title h2 p { font-size: 21px !important; }
-  .post-content { padding: 16px 16px 34px !important; }
-  #tweets-scroll-box iframe, .tweets-container iframe, iframe[src*="tweet"] {
+  .hitoiro-title h1 p,
+  .hitoiro-title h2 p,
+  .title h1 p,
+  .title h2 p {
+    font-size: 24px !important;
+    letter-spacing: 0.24em !important;
+    text-indent: 0.24em !important;
+  }
+}
+
+/* タイトルパネルの縦幅を詰める(注意書き3行が中に入る分、余白を削る) */
+.hitoiro-title,
+.title {
+  padding: 20px 24px 34px !important;
+  margin-bottom: 16px !important;
+}
+.hitoiro-title::before {
+  margin-bottom: 6px !important;
+}
+.hitoiro-title h1,
+.hitoiro-title h2,
+.title h1,
+.title h2,
+.hitoiro-title h1 p,
+.hitoiro-title h2 p,
+.title h1 p,
+.title h2 p {
+  line-height: 1.25 !important;
+}
+.title .title_text,
+.hitoiro-title .title_text {
+  margin-top: 10px !important;
+  line-height: 1.6 !important;
+}
+
+/* タイトルパネル内の大きな空きを潰す(サイト側の余白が残っている分) */
+.hitoiro-title,
+.title {
+  height: auto !important;
+  min-height: 0 !important;
+}
+.hitoiro-title > *,
+.title > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.hitoiro-title hr,
+.title hr {
+  margin: 12px auto !important;
+  border: 0 !important;
+  border-top: 1px solid var(--line-bright) !important;
+}
+.title .title_text,
+.hitoiro-title .title_text {
+  margin-top: 10px !important;
+}
+/* >>2 みたいな小さなリンクがボタン箱にならないように */
+.title a,
+.hitoiro-title a {
+  display: inline !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  letter-spacing: 0.02em !important;
+}
+.title h2 a,
+.hitoiro-title h2 a,
+.title h1 a,
+.hitoiro-title h1 a {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.34em !important;
+}
+
+/* マーカー(蛍光ペン)をミキサーのLED風に: 黄色ベタ塗りをやめて、シアンの薄い光＋下線に */
+mark,
+.marker,
+.highlight {
+  background: linear-gradient(transparent 62%, rgba(54, 214, 200, 0.38) 62%, rgba(54, 214, 200, 0.38) 92%, transparent 92%) !important;
+  color: var(--acc-bright) !important;
+  padding: 0 0.12em !important;
+  border-radius: 2px;
+  text-shadow: 0 0 8px rgba(54, 214, 200, 0.45);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ダークモード側の指定にも勝てるように、マーカーを強めに当てる */
+body.board-black mark,
+.board-black mark,
+body.board-black .marker,
+.board-black .marker,
+html[data-theme="dark"] mark,
+body.dark mark,
+.dark mark {
+  background: linear-gradient(transparent 62%, rgba(54, 214, 200, 0.38) 62%, rgba(54, 214, 200, 0.38) 92%, transparent 92%) !important;
+  color: var(--acc-bright) !important;
+  text-shadow: 0 0 8px rgba(54, 214, 200, 0.45) !important;
+}
+
+/* つぶやきの枠を広げる(小さいスクロール枠で切れないように) */
+#tweets-scroll-box,
+.tweets-container {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#tweets-scroll-box iframe,
+.tweets-container iframe,
+iframe[src*="tweet"] {
+  width: 100% !important;
+  height: 560px !important;
+  min-height: 420px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px;
+  background: var(--panel) !important;
+}
+@media (max-width: 520px) {
+  #tweets-scroll-box iframe,
+  .tweets-container iframe,
+  iframe[src*="tweet"] {
     height: 480px !important;
     min-height: 360px !important;
   }
